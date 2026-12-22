@@ -1,6 +1,6 @@
 {
   "name": "@mioti/sdk",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "The MIOTI Games browser SDK: saves, scores, leaderboards and multiplayer rooms, with a mock mode and the protocol JSON Schema.",
   "type": "module",
   "license": "MIT",

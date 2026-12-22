@@ -30,7 +30,7 @@ import {
 export { MiotiError } from './errors';
 export type { ErrorCode, InputHint, InputMode, LeaderboardEntry, PlayerInfo, SaveData, SaveMeta } from './protocol';
 
-export const SDK_VERSION = '0.3.0';
+export const SDK_VERSION = '0.3.1';
 export const PROTOCOL_VERSION = PROTOCOL;
 /** Calls fail with `unavailable` after this long, including time waiting for the shell. */
 export const TIMEOUT_MS = 10_000;
