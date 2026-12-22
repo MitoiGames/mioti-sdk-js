@@ -32,7 +32,7 @@ function encode(value: unknown): unknown {
   return value;
 }
 
-const METHODS = ['multiplayerConfig', 'ready', 'player', 'save', 'load', 'listSaves', 'deleteSave', 'submitScore', 'getLeaderboard'] as const;
+const METHODS = ['multiplayerConfig', 'multiplayerShare', 'multiplayerInviteLink', 'setInputMode', 'ready', 'player', 'save', 'load', 'listSaves', 'deleteSave', 'submitScore', 'getLeaderboard'] as const;
 
 /** Resolves to `{"ok":true,"value":…}` or `{"ok":false,"code":…,"message":…}`, never rejects. */
 export function callJson(method: string, argsJson: string, sdk: MiotiSdk = getMioti()): Promise<string> {

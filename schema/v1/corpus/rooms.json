@@ -778,6 +778,150 @@
   "expect": "valid"
  },
  {
+  "name": "roster",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "roster",
+   "seats": [
+    {
+     "id": "host",
+     "name": "Ana"
+    },
+    {
+     "id": "g00000000001",
+     "name": "Ben"
+    }
+   ]
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "roster of six",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "roster",
+   "seats": [
+    {
+     "id": "host",
+     "name": "A"
+    },
+    {
+     "id": "g00000000001",
+     "name": "B"
+    },
+    {
+     "id": "g00000000002",
+     "name": "B"
+    },
+    {
+     "id": "g00000000003",
+     "name": "B"
+    },
+    {
+     "id": "g00000000004",
+     "name": "B"
+    },
+    {
+     "id": "g00000000005",
+     "name": "B"
+    }
+   ]
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "roster of seven",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "roster",
+   "seats": [
+    {
+     "id": "host",
+     "name": "A"
+    },
+    {
+     "id": "g00000000001",
+     "name": "B"
+    },
+    {
+     "id": "g00000000002",
+     "name": "B"
+    },
+    {
+     "id": "g00000000003",
+     "name": "B"
+    },
+    {
+     "id": "g00000000004",
+     "name": "B"
+    },
+    {
+     "id": "g00000000005",
+     "name": "B"
+    },
+    {
+     "id": "g00000000006",
+     "name": "B"
+    }
+   ]
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "roster with an empty name",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "roster",
+   "seats": [
+    {
+     "id": "host",
+     "name": ""
+    }
+   ]
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "roster with a 65-character name",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "roster",
+   "seats": [
+    {
+     "id": "host",
+     "name": {
+      "$repeat": "n",
+      "count": 65
+     }
+    }
+   ]
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "roster with an account field",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "roster",
+   "seats": [
+    {
+     "id": "host",
+     "name": "A",
+     "owner": "x"
+    }
+   ]
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "roster without seats",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "roster"
+  },
+  "expect": "invalid"
+ },
+ {
   "name": "closed",
   "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
   "value": {

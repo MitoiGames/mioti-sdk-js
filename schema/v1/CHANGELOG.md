@@ -3,6 +3,16 @@
 Revisions within protocol 1 only add: new message types, new optional fields, new error codes. Anything
 that would reject a message protocol 1 accepts needs protocol 2.
 
+## 1.2.0
+
+Bridge requests `multiplayer.share` (the shell leaves fullscreen and opens its Invite panel),
+`multiplayer.inviteLink` (the invite link, built by the shell) and `input.mode` (what the player is
+using, at most four a second). `ready` may include `input`, the shell's hint about the device.
+
+Room service message `roster`: sent to every member when someone is admitted, leaves or drops, with
+each connected seat's ID and display name, host first. Older services never send it, and older
+clients ignore it.
+
 ## 1.1.0
 
 `multiplayer.config`'s `signalingUrl` may also be `ws://` on loopback (`127.0.0.1`, `localhost`,

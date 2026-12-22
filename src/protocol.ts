@@ -47,6 +47,17 @@ export interface PlayerInfo {
 
 export type SaveData = string | ArrayBuffer;
 
+/** What the player is using right now. */
+export type InputMode = 'kbm' | 'gamepad' | 'touch';
+export const INPUT_MODES: readonly InputMode[] = ['kbm', 'gamepad', 'touch'];
+
+/** The shell's hint about the device, before the game reads any input. */
+export interface InputHint {
+  touch: boolean;
+  pointer: 'coarse' | 'fine';
+  gamepads: number;
+}
+
 /** Payload and result of each request type. */
 export interface Requests {
   'multiplayer.invite': {
@@ -57,7 +68,13 @@ export interface Requests {
     payload: { version: 1 };
     result: { signalingUrl: string; ticket: string; iceServers: RTCIceServer[] };
   };
-  ready: { payload: Record<string, never>; result: { protocol: 1; signedIn: boolean; player: PlayerInfo | null } };
+  'multiplayer.share': { payload: Record<string, never>; result: null };
+  'multiplayer.inviteLink': { payload: Record<string, never>; result: { url: string | null } };
+  'input.mode': { payload: { mode: InputMode }; result: null };
+  ready: {
+    payload: Record<string, never>;
+    result: { protocol: 1; signedIn: boolean; player: PlayerInfo | null; input?: InputHint };
+  };
   player: { payload: Record<string, never>; result: PlayerInfo | null };
   save: { payload: { slot: number; data: SaveData; expectedVersion?: number }; result: SaveMeta };
   load: { payload: { slot: number }; result: { meta: SaveMeta; data: SaveData } | null };
@@ -71,6 +88,9 @@ export type RequestType = keyof Requests;
 export const REQUEST_TYPES: readonly RequestType[] = [
   'multiplayer.invite',
   'multiplayer.config',
+  'multiplayer.share',
+  'multiplayer.inviteLink',
+  'input.mode',
   'ready',
   'player',
   'save',

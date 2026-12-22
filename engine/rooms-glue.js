@@ -62,6 +62,7 @@ export async function open(kind, code, optionsJson) {
       discover: kind === 'find',
       onPeer: (id, online) => push({ t: 'peer', id, online }),
       onStatus: status => push({ t: 'status', status }),
+      onRoster: seats => push({ t: 'roster', seats }),
       onMessage: (from, value, info) => push(value instanceof ArrayBuffer
         ? { t: 'msg', from, ch: info.channel, b64: toBase64(value) }
         : { t: 'msg', from, ch: info.channel, value }),
@@ -74,13 +75,13 @@ export async function open(kind, code, optionsJson) {
   }
 }
 
-/** Everything since the last poll: `{"events":[…],"locked":bool,"peers":[…]}`, or `null` if closed. */
+/** Everything since the last poll: `{"events":[…],"locked":bool,"peers":[…],"roster":[…]}`, or `null` if closed. */
 export function poll(handle) {
   const entry = rooms.get(handle);
   if (!entry) return 'null';
   const events = entry.queue.splice(0);
   entry.clear();
-  return JSON.stringify({ events, locked: entry.room.locked, peers: entry.room.peers });
+  return JSON.stringify({ events, locked: entry.room.locked, peers: entry.room.peers, roster: entry.room.roster });
 }
 
 /**

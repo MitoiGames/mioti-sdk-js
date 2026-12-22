@@ -1973,6 +1973,214 @@
   "expect": "invalid"
  },
  {
+  "name": "share",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.share",
+   "payload": {}
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "share with a link",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.share",
+   "payload": {
+    "url": "https://evil.example"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "invite link",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.inviteLink",
+   "payload": {}
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "invite link with a code",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.inviteLink",
+   "payload": {
+    "code": "ABCDEFG"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "input mode touch",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "input.mode",
+   "payload": {
+    "mode": "touch"
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "input mode gamepad",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "input.mode",
+   "payload": {
+    "mode": "gamepad"
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "input mode kbm",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "input.mode",
+   "payload": {
+    "mode": "kbm"
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "input mode mouse",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "input.mode",
+   "payload": {
+    "mode": "mouse"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "input mode missing",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "input.mode",
+   "payload": {}
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "input mode with extra field",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "input.mode",
+   "payload": {
+    "mode": "kbm",
+    "player": "x"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "share result",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.share",
+  "value": null,
+  "expect": "valid"
+ },
+ {
+  "name": "invite link result",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.inviteLink",
+  "value": {
+   "url": "https://play.miotigames.dev/play/gam_01MA6000000000000000000001#room=ABCDEFG"
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "invite link result outside a room",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.inviteLink",
+  "value": {
+   "url": null
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "invite link result over http",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.inviteLink",
+  "value": {
+   "url": "http://play.example/#room=ABCDEFG"
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "input mode result",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.input.mode",
+  "value": null,
+  "expect": "valid"
+ },
+ {
+  "name": "ready with an input hint",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.ready",
+  "value": {
+   "protocol": 1,
+   "signedIn": true,
+   "player": {
+    "displayName": "A"
+   },
+   "input": {
+    "touch": true,
+    "pointer": "coarse",
+    "gamepads": 0
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "ready with a bad input hint",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.ready",
+  "value": {
+   "protocol": 1,
+   "signedIn": true,
+   "player": null,
+   "input": {
+    "touch": true,
+    "pointer": "pen",
+    "gamepads": 0
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "ready with an input hint over 16 gamepads",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.ready",
+  "value": {
+   "protocol": 1,
+   "signedIn": false,
+   "player": null,
+   "input": {
+    "touch": false,
+    "pointer": "fine",
+    "gamepads": 17
+   }
+  },
+  "expect": "invalid"
+ },
+ {
   "name": "config result",
   "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.config",
   "value": {

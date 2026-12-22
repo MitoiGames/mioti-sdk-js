@@ -28,6 +28,13 @@ function encode(message) {
   else if (!(message instanceof ArrayBuffer)) data = JSON.stringify(message);
   return fits(data) ? data : null;
 }
+// A roster from the room service, checked: up to six seats, each an ID and a display name.
+function readRoster(seats) {
+  if (!Array.isArray(seats) || seats.length > 6) return null;
+  const valid = seats.every(s => s && typeof s.id === 'string' && s.id.length >= 1 && s.id.length <= 12
+    && typeof s.name === 'string' && s.name.length >= 1 && s.name.length <= 64);
+  return valid ? seats.map(({id, name}) => ({id, name})) : null;
+}
 function channelOf(options) {
   const channel = options?.channel ?? 'game';
   if (!CHANNELS.includes(channel)) throw new Error('channel must be "game" or "fast".');
@@ -38,12 +45,12 @@ const secure = url => url.startsWith('wss://') || /^ws:\/\/(127\.0\.0\.1|localho
 
 export async function openRoom(options = {}) {
   const { code, discover = false, publicRoom = false, maxPlayers = 4, relayOnly = false,
-    onMessage = () => {}, onPeer = () => {}, onStatus = () => {} } = options;
+    onMessage = () => {}, onPeer = () => {}, onStatus = () => {}, onRoster = () => {} } = options;
   const creating = code === undefined && !discover;
   const peers = new Map();
   let socket, resume, closed = false, retry = 0, ping, pongDeadline, reconnectTimer;
   let roomCode = code?.trim().toUpperCase(), playerId, locked = false;
-  let guestTimeout, guestFailures = 0;
+  let guestTimeout, guestFailures = 0, roster = [];
   const sendSignal = m => {
     if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(m));
   };
@@ -61,6 +68,8 @@ export async function openRoom(options = {}) {
     get isHost() { return playerId === 'host'; },
     get locked() { return locked; },
     get peers() { return [...peers.keys()].filter(id => peers.get(id).open); },
+    /** Who is in the room, host first: `[{id, name}]`, from the room service. Empty until it sends one. */
+    get roster() { return roster.map(seat => ({...seat})); },
     send(id, message, options) {
       const name = channelOf(options);
       const peer = peers.get(id);
@@ -83,6 +92,16 @@ export async function openRoom(options = {}) {
         }
         peer[name].send(data);
       }
+    },
+    /** Host only: the shell leaves fullscreen and opens its Invite panel (link and QR code). */
+    share() {
+      if (!room.isHost) return Promise.reject(new Error('Only the host can share a room.'));
+      return sdk.multiplayerShare();
+    },
+    /** Host only: the room's invite link, built by the shell, or null. */
+    inviteLink() {
+      if (!room.isHost) return Promise.resolve(null);
+      return sdk.multiplayerInviteLink();
     },
     lock(value = true) {
       if (!room.isHost) throw new Error('Only the host can lock a room.');
@@ -295,6 +314,9 @@ export async function openRoom(options = {}) {
               await p.pc.setRemoteDescription(m.data);
               await describe('host', p);
             }
+          } else if (m.type === 'roster') {
+            const next = readRoster(m.seats);
+            if (next) { roster = next; onRoster(room.roster); }
           } else if (m.type === 'left') drop(m.id);
           else if (m.type === 'closed') room.close();
           else if (m.type === 'lock') { locked = m.locked; onStatus(locked ? 'locked' : 'unlocked'); }

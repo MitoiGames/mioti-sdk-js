@@ -3,6 +3,16 @@
 This project follows [semantic versioning](https://semver.org). The protocol schema has its own
 changelog in [`schema/v1/CHANGELOG.md`](schema/v1/CHANGELOG.md).
 
+## 0.3.0
+
+- Rooms: `room.roster`, who is in the room as `[{id, name}]`, and the `onRoster` option, from the
+  room service's new `roster` message. Empty on services that don't send it yet.
+- Rooms: `room.share()` opens the Play Shell's Invite panel, leaving fullscreen first, and
+  `room.inviteLink()` returns the link (`multiplayerShare`, `multiplayerInviteLink`).
+- `setInputMode(mode)` tells the platform what the player is using, and `ready()` may include
+  `input`, the shell's hint about the device. Mock mode reads the hint from the page.
+- Protocol schema revision 1.2.0, which adds all of the above.
+
 ## 0.2.0
 
 - Rooms: a second data channel per peer, `fast`, unordered with no retransmits, for snapshots and
