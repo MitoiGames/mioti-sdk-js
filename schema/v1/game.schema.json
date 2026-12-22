@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mioti:protocol:v1:game",
+  "title": "MIOTI protocol 1: the game file, mioti.json",
+  "description": "`mioti.json` at the root of a build ZIP, next to `index.html`: the stats a game reports and the boards they feed. Checked by `mioti check` and `mioti pack`, and by the platform when a build is published. A declaration that fails is refused, the build still publishes with stats off, and every `stats.*` request answers `invalid` with the reason. Since revision 1.3.0.",
+  "$ref": "#/$defs/game",
+  "$defs": {
+    "game": {
+      "description": "The whole file. At most 16 KiB (`x-mioti-maxFileBytes`). Every `boards[].stat` must be a key of `stats` (`x-mioti-boardStatsDeclared`). Top-level fields not listed are ignored, so later revisions can add sections; `mioti check` warns about them.",
+      "type": "object",
+      "required": [
+        "mioti",
+        "stats"
+      ],
+      "properties": {
+        "mioti": {
+          "const": 1
+        },
+        "stats": {
+          "$ref": "#/$defs/stats"
+        },
+        "boards": {
+          "$ref": "#/$defs/boards"
+        }
+      },
+      "x-mioti-maxFileBytes": 16384,
+      "x-mioti-boardStatsDeclared": true
+    },
+    "stats": {
+      "description": "1 to 16 stats, by stat ID. Stats outlive builds: once any build declares a stat, every later build that declares it must give the same aggregate, or its declaration is refused. A stat a build leaves out keeps its data, but the build can't report it.",
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 16,
+      "propertyNames": {
+        "$ref": "urn:mioti:protocol:v1:defs#/$defs/statId"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/stat"
+      }
+    },
+    "stat": {
+      "description": "One stat. `maximum` is not allowed on `streak` stats. No other field is allowed.",
+      "type": "object",
+      "required": [
+        "aggregate"
+      ],
+      "properties": {
+        "aggregate": {
+          "$ref": "urn:mioti:protocol:v1:defs#/$defs/statAggregate"
+        },
+        "maximum": {
+          "$ref": "urn:mioti:protocol:v1:defs#/$defs/statMaximum"
+        }
+      },
+      "additionalProperties": false,
+      "if": {
+        "required": [
+          "aggregate"
+        ],
+        "properties": {
+          "aggregate": {
+            "const": "streak"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "maximum"
+          ]
+        }
+      }
+    },
+    "boards": {
+      "description": "0 to 8 boards, in the order the store page shows them. No two boards share an `id`, and each stat feeds at most one board (`x-mioti-uniqueKeys`).",
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/declaredBoard"
+      },
+      "x-mioti-uniqueKeys": [
+        "id",
+        "stat"
+      ]
+    },
+    "declaredBoard": {
+      "description": "A board fed by one stat. A board shows each player's stored value of its stat. A player appears on a higher-first board once the value is above 0, and on a lower-first (`min`) board after their first report. No other field is allowed.",
+      "type": "object",
+      "required": [
+        "id",
+        "stat",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:mioti:protocol:v1:defs#/$defs/board"
+        },
+        "stat": {
+          "description": "A key of `stats`.",
+          "$ref": "urn:mioti:protocol:v1:defs#/$defs/statId"
+        },
+        "title": {
+          "$ref": "urn:mioti:protocol:v1:defs#/$defs/boardTitle"
+        },
+        "format": {
+          "$ref": "urn:mioti:protocol:v1:defs#/$defs/boardFormat",
+          "default": "number"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -5,7 +5,7 @@
   "description": "HTTP routes that need no MIOTI session. Responses are JSON. Errors use `errorBody` with the HTTP status that matches the code.",
   "$defs": {
     "publicLeaderboard": {
-      "description": "GET {playOrigin}/public/v1/leaderboards/{game}/{board}?limit= : the top of a published game's board, highest first. Cached for 60 seconds. `400 invalid` for a bad game, board or limit; `404 not_found` when the game isn't published.",
+      "description": "GET {playOrigin}/public/v1/leaderboards/{game}/{board}?limit= : the top of a published game's board, best first: lowest first on a board fed by a `min` stat (since revision 1.3.0), highest first otherwise. Works for the boards in the live build's `mioti.json`. Cached for 60 seconds. `400 invalid` for a bad game, board or limit; `404 not_found` when the game isn't published.",
       "type": "object",
       "properties": {
         "method": { "const": "GET" },
@@ -31,17 +31,62 @@
         "entries": {
           "type": "array",
           "maxItems": 50,
-          "items": {
-            "type": "object",
-            "required": ["rank", "display_name", "score", "achieved_at"],
-            "properties": {
-              "rank": { "description": "Equal scores share a rank.", "type": "integer", "minimum": 1 },
-              "display_name": { "$ref": "urn:mioti:protocol:v1:defs#/$defs/displayName" },
-              "score": { "$ref": "urn:mioti:protocol:v1:defs#/$defs/score" },
-              "achieved_at": { "$ref": "urn:mioti:protocol:v1:defs#/$defs/timestamp" }
-            },
-            "additionalProperties": false
-          }
+          "items": { "$ref": "#/$defs/publicLeaderboardEntry" }
+        }
+      }
+    },
+    "publicLeaderboardEntry": {
+      "type": "object",
+      "required": ["rank", "display_name", "score", "achieved_at"],
+      "properties": {
+        "rank": { "description": "Equal scores share a rank.", "type": "integer", "minimum": 1 },
+        "display_name": { "$ref": "urn:mioti:protocol:v1:defs#/$defs/displayName" },
+        "score": { "$ref": "urn:mioti:protocol:v1:defs#/$defs/score" },
+        "achieved_at": { "$ref": "urn:mioti:protocol:v1:defs#/$defs/timestamp" }
+      },
+      "additionalProperties": false
+    },
+    "publicLeaderboards": {
+      "description": "GET {playOrigin}/public/v1/leaderboards/{game}?limit= : every board the live build of a published game declares in its `mioti.json`, in declared order, each with its top entries. A board with no entries is still listed. When the live build declares no boards, `boards` holds the `main` board, titled \"Top scores\", if it has entries, or is empty. `Cache-Control: public, max-age=60`. `400 invalid` for a bad game or limit; `404 not_found` when the game isn't published. Since revision 1.3.0.",
+      "type": "object",
+      "properties": {
+        "method": { "const": "GET" },
+        "path": {
+          "type": "object",
+          "required": ["game"],
+          "properties": { "game": { "$ref": "urn:mioti:protocol:v1:defs#/$defs/gameId" } }
+        },
+        "query": {
+          "type": "object",
+          "properties": { "limit": { "description": "Entries per board. Default 10.", "$ref": "urn:mioti:protocol:v1:defs#/$defs/leaderboardLimit" } }
+        },
+        "response": { "$ref": "#/$defs/publicLeaderboardsResponse" }
+      }
+    },
+    "publicLeaderboardsResponse": {
+      "type": "object",
+      "required": ["boards"],
+      "properties": {
+        "boards": {
+          "type": "array",
+          "maxItems": 8,
+          "items": { "$ref": "#/$defs/publicBoard" }
+        }
+      }
+    },
+    "publicBoard": {
+      "description": "One board, with its top entries best first.",
+      "type": "object",
+      "required": ["id", "title", "format", "order", "entries"],
+      "properties": {
+        "id": { "$ref": "urn:mioti:protocol:v1:defs#/$defs/board" },
+        "title": { "$ref": "urn:mioti:protocol:v1:defs#/$defs/boardTitle" },
+        "format": { "$ref": "urn:mioti:protocol:v1:defs#/$defs/boardFormat" },
+        "order": { "$ref": "urn:mioti:protocol:v1:defs#/$defs/boardOrder" },
+        "entries": {
+          "type": "array",
+          "maxItems": 50,
+          "items": { "$ref": "#/$defs/publicLeaderboardEntry" }
         }
       }
     },

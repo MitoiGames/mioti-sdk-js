@@ -1,7 +1,7 @@
 # MIOTI Games browser SDK
 
-Cloud saves, scores, leaderboards and multiplayer rooms for HTML5 games on MIOTI Games. It has no
-runtime dependencies, is about 3 KB gzipped, and talks to the MIOTI Play Shell over `postMessage`.
+Cloud saves, stats, scores, leaderboards and multiplayer rooms for HTML5 games on MIOTI Games. It has
+no runtime dependencies, is about 6 KB gzipped, and talks to the MIOTI Play Shell over `postMessage`.
 Your game holds no API key, account details or server address.
 
 The Godot addon ([`mioti-godot`](https://github.com/MitoiGames/mioti-godot)) embeds this SDK, pinned
@@ -27,13 +27,80 @@ const top = await Mioti.getLeaderboard('main', { limit: 10 });
 ```
 
 Every call returns a promise. A failed call rejects with a `MiotiError` whose `code` is one of
-`unauthenticated` (guests can't submit scores), `quota_exceeded`, `rate_limited`, `too_large`,
-`invalid`, `unavailable` or `version_conflict`. Slots are 0 to 4. Board names match
-`^[a-z0-9-]{1,32}$`.
+`unauthenticated` (guests can't submit scores or stats), `quota_exceeded`, `rate_limited`,
+`too_large`, `invalid`, `unavailable`, `version_conflict` or `not_supported`. Slots are 0
+to 4. Board names and stat IDs match `^[a-z0-9-]{1,32}$`.
 
-**Mock mode.** Opened outside the Play Shell, or with `?mioti-mock=1` in the URL, the SDK keeps saves
-and a leaderboard in `localStorage`, so you can build without the platform. `getMioti().mode` tells
-you which mode is running.
+**Mock mode.** Opened outside the Play Shell, or with `?mioti-mock=1` in the URL, the SDK keeps saves,
+stats and leaderboards in `localStorage`, so you can build without the platform. `getMioti().mode`
+tells you which mode is running.
+
+## Stats and leaderboards
+
+Your game says what happened in a match. MIOTI adds it up and keeps the boards. Declare the stats and
+boards in `mioti.json`, next to `index.html` at the root of your build:
+
+```json
+{
+  "mioti": 1,
+  "stats": {
+    "kills":      { "aggregate": "sum", "maximum": 40 },
+    "exfils":     { "aggregate": "sum", "maximum": 10 },
+    "rounds-won": { "aggregate": "sum", "maximum": 10 },
+    "match-won":  { "aggregate": "streak" },
+    "fastest-exfil-ms": { "aggregate": "min", "maximum": 600000 }
+  },
+  "boards": [
+    { "id": "rounds-won", "stat": "rounds-won", "title": "Rounds won" },
+    { "id": "win-streak", "stat": "match-won", "title": "Best win streak" },
+    { "id": "kills", "stat": "kills", "title": "Kills" },
+    { "id": "fastest-exfil", "stat": "fastest-exfil-ms", "title": "Fastest exfil", "format": "duration" }
+  ]
+}
+```
+
+- `stats`: 1 to 16 stats. Each has an `aggregate`, and optionally a `maximum`, the largest value one
+  report may carry (not on `streak`).
+
+  | Aggregate | Report | The stored value becomes | Board order |
+  | --- | --- | --- | --- |
+  | `sum` | integer ≥ 0 | old + reported | highest first |
+  | `max` | integer ≥ 0 | the larger of old and reported | highest first |
+  | `min` | integer ≥ 0 | the smaller of old and reported | lowest first |
+  | `last` | integer ≥ 0 | reported | highest first |
+  | `streak` | `true` or `false` | the longest run of `true` | highest first |
+
+- `boards`: up to 8, in the order the store page shows them. Each shows one stat, and a stat feeds at
+  most one board. `title` is 1 to 40 characters. `format` is `number` (the default) or `duration`
+  (milliseconds).
+- A stat's aggregate can't change in a later build: use a new stat ID. A stat a build leaves out keeps
+  its data.
+- At most 16 KiB. `mioti check` checks the file, and `mioti pack` puts it in the ZIP. A build whose
+  `mioti.json` is refused still publishes, with stats off: every stats call fails with `invalid` and
+  the reason. The exact format is [`schema/v1/game.schema.json`](schema/v1/game.schema.json).
+
+```js
+const { stats } = await Mioti.reportStats({ kills: 7, 'rounds-won': 2, 'match-won': true });
+// stats: { kills: { value: 47 }, 'rounds-won': { value: 9 }, 'match-won': { value: 3, current: 1 }, … }
+const mine = await Mioti.getStats();               // the same shape
+const top = await Mioti.getLeaderboard('kills');   // declared boards work with getLeaderboard
+```
+
+- `reportStats(stats)` takes 1 to 16 stats: an integer from 0 to 2^53 - 1, or a boolean for `streak`
+  stats. MIOTI refuses the whole report with `invalid` if any stat isn't declared, has the wrong type
+  or is over its `maximum`. It resolves to `{ stats }`, every stat the player has a value for, each
+  `{ value }`, with `current` (the current run) on `streak` stats. Guests get `unauthenticated`, and
+  a session that opened a room gets `invalid`, as for scores. Stats are off in private tests.
+- `getStats()` resolves to the same `{ stats }`.
+- `reportRoomResult(results)` is for a room host when a match ends, with each seat's stats:
+  `[{ seat: 'host', stats: { kills: 3 } }, …]`. It always fails with `not_supported` for now.
+- `submitScore` still works for boards no stat feeds. For a declared board it fails with `invalid`.
+
+**Stats in mock mode.** The mock reads `mioti.json` next to the page once, or takes it as an option:
+`createMock({ game: declaration })`. It applies the aggregates, moves the declared boards and refuses
+what MIOTI would refuse. A stat that isn't declared is still accepted, counted as a `sum` (a `streak`
+for booleans), and the console shows, once per stat, a declaration to paste into `mioti.json`. That
+way you can report first and declare after. MIOTI itself never accepts undeclared stats.
 
 **Multiplayer.** `multiplayer.js` adds rooms over WebRTC for signed-in players, with a reliable
 channel and a fast one, and JSON or binary messages. See [MULTIPLAYER.md](MULTIPLAYER.md).

@@ -2098,6 +2098,756 @@
   "expect": "invalid"
  },
  {
+  "name": "stats.report",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": {
+     "kills": 7,
+     "match-won": true
+    }
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "stats.report streak false",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": {
+     "match-won": false
+    }
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "stats.report 0",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": {
+     "kills": 0
+    }
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "stats.report at the limit",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": {
+     "kills": 9007199254740991
+    }
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "stats.report over the limit",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": {
+     "kills": 9007199254740992
+    }
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats.report -1",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": {
+     "kills": -1
+    }
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats.report 1.5",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": {
+     "kills": 1.5
+    }
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats.report value as a string",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": {
+     "kills": "7"
+    }
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats.report value null",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": {
+     "kills": null
+    }
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats.report 16 stats",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": {
+     "s0": 1,
+     "s1": 1,
+     "s2": 1,
+     "s3": 1,
+     "s4": 1,
+     "s5": 1,
+     "s6": 1,
+     "s7": 1,
+     "s8": 1,
+     "s9": 1,
+     "s10": 1,
+     "s11": 1,
+     "s12": 1,
+     "s13": 1,
+     "s14": 1,
+     "s15": 1
+    }
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "stats.report 17 stats",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": {
+     "s0": 1,
+     "s1": 1,
+     "s2": 1,
+     "s3": 1,
+     "s4": 1,
+     "s5": 1,
+     "s6": 1,
+     "s7": 1,
+     "s8": 1,
+     "s9": 1,
+     "s10": 1,
+     "s11": 1,
+     "s12": 1,
+     "s13": 1,
+     "s14": 1,
+     "s15": 1,
+     "s16": 1
+    }
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats.report no stats",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": {}
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats.report stat ID of 32 characters",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": {
+     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": 1
+    }
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "stats.report stat ID of 33 characters",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": {
+     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": 1
+    }
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats.report upper-case stat ID",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": {
+     "Kills": 1
+    }
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats.report empty stat ID",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": {
+     "": 1
+    }
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats.report stats as an array",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": [
+     7
+    ]
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats.report without stats",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {}
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats.report with another field",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": {
+     "kills": 7
+    },
+    "board": "kills"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats.get",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.get",
+   "payload": {}
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "stats.get with a field",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.get",
+   "payload": {
+    "stat": "kills"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats.reportRoom",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.reportRoom",
+   "payload": {
+    "results": [
+     {
+      "seat": "host",
+      "stats": {
+       "kills": 3,
+       "match-won": true
+      }
+     },
+     {
+      "seat": "g7Qx2",
+      "stats": {
+       "kills": 1,
+       "match-won": false
+      }
+     }
+    ]
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "stats.reportRoom seat ID of 12 characters",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.reportRoom",
+   "payload": {
+    "results": [
+     {
+      "seat": "aaaaaaaaaaaa",
+      "stats": {
+       "kills": 1
+      }
+     }
+    ]
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "stats.reportRoom seat ID of 13 characters",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.reportRoom",
+   "payload": {
+    "results": [
+     {
+      "seat": "aaaaaaaaaaaaa",
+      "stats": {
+       "kills": 1
+      }
+     }
+    ]
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats.reportRoom empty seat ID",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.reportRoom",
+   "payload": {
+    "results": [
+     {
+      "seat": "",
+      "stats": {
+       "kills": 1
+      }
+     }
+    ]
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats.reportRoom 16 results",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.reportRoom",
+   "payload": {
+    "results": [
+     {
+      "seat": "g0",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g1",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g2",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g3",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g4",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g5",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g6",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g7",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g8",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g9",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g10",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g11",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g12",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g13",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g14",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g15",
+      "stats": {
+       "kills": 1
+      }
+     }
+    ]
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "stats.reportRoom 17 results",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.reportRoom",
+   "payload": {
+    "results": [
+     {
+      "seat": "g0",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g1",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g2",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g3",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g4",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g5",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g6",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g7",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g8",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g9",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g10",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g11",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g12",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g13",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g14",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g15",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g16",
+      "stats": {
+       "kills": 1
+      }
+     }
+    ]
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats.reportRoom no results",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.reportRoom",
+   "payload": {
+    "results": []
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats.reportRoom result without stats",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.reportRoom",
+   "payload": {
+    "results": [
+     {
+      "seat": "host"
+     }
+    ]
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats.reportRoom result with no stats",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.reportRoom",
+   "payload": {
+    "results": [
+     {
+      "seat": "host",
+      "stats": {}
+     }
+    ]
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats.reportRoom result with another field",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.reportRoom",
+   "payload": {
+    "results": [
+     {
+      "seat": "host",
+      "stats": {
+       "kills": 1
+      },
+      "user": "usr_1"
+     }
+    ]
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats.reportRoom result over the limit",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.reportRoom",
+   "payload": {
+    "results": [
+     {
+      "seat": "host",
+      "stats": {
+       "kills": 9007199254740992
+      }
+     }
+    ]
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats.reportRoom without results",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.reportRoom",
+   "payload": {}
+  },
+  "expect": "invalid"
+ },
+ {
   "name": "share result",
   "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.share",
   "value": null,
@@ -2262,6 +3012,216 @@
   "expect": "invalid"
  },
  {
+  "name": "stats result",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.stats.report",
+  "value": {
+   "stats": {
+    "kills": {
+     "value": 47
+    },
+    "match-won": {
+     "value": 3,
+     "current": 1
+    },
+    "fastest-exfil-ms": {
+     "value": 81250
+    }
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "stats result empty",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.stats.report",
+  "value": {
+   "stats": {}
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "stats result with more stats than one build declares",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.stats.report",
+  "value": {
+   "stats": {
+    "s0": {
+     "value": 1
+    },
+    "s1": {
+     "value": 1
+    },
+    "s2": {
+     "value": 1
+    },
+    "s3": {
+     "value": 1
+    },
+    "s4": {
+     "value": 1
+    },
+    "s5": {
+     "value": 1
+    },
+    "s6": {
+     "value": 1
+    },
+    "s7": {
+     "value": 1
+    },
+    "s8": {
+     "value": 1
+    },
+    "s9": {
+     "value": 1
+    },
+    "s10": {
+     "value": 1
+    },
+    "s11": {
+     "value": 1
+    },
+    "s12": {
+     "value": 1
+    },
+    "s13": {
+     "value": 1
+    },
+    "s14": {
+     "value": 1
+    },
+    "s15": {
+     "value": 1
+    },
+    "s16": {
+     "value": 1
+    }
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "stats result at the limit",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.stats.report",
+  "value": {
+   "stats": {
+    "kills": {
+     "value": 9007199254740991
+    }
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "stats result over the limit",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.stats.report",
+  "value": {
+   "stats": {
+    "kills": {
+     "value": 9007199254740992
+    }
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats result -1",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.stats.report",
+  "value": {
+   "stats": {
+    "kills": {
+     "value": -1
+    }
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats result current -1",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.stats.report",
+  "value": {
+   "stats": {
+    "match-won": {
+     "value": 0,
+     "current": -1
+    }
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats result without value",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.stats.report",
+  "value": {
+   "stats": {
+    "match-won": {
+     "current": 1
+    }
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats result bad stat ID",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.stats.report",
+  "value": {
+   "stats": {
+    "Kills": {
+     "value": 1
+    }
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "stats result without stats",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.stats.report",
+  "value": {},
+  "expect": "invalid"
+ },
+ {
+  "name": "stats get result",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.stats.get",
+  "value": {
+   "stats": {
+    "kills": {
+     "value": 47
+    }
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "stats get result empty",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.stats.get",
+  "value": {
+   "stats": {}
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "stats get result as a bare map",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.stats.get",
+  "value": {
+   "kills": {
+    "value": 47
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "room result, which has none yet",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.stats.reportRoom",
+  "value": {
+   "stats": {}
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "room result null, which has none yet",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.stats.reportRoom",
+  "value": null,
+  "expect": "invalid"
+ },
+ {
   "name": "ok response",
   "ref": "urn:mioti:protocol:v1:bridge#/$defs/response",
   "value": {
@@ -2297,6 +3257,34 @@
     "code": "version_conflict",
     "message": "m",
     "currentVersion": 3
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "forbidden is not a bridge error code",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/response",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "ok": false,
+   "error": {
+    "code": "forbidden",
+    "message": "Stats are off once the session opens a room."
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "not supported response",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/response",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "ok": false,
+   "error": {
+    "code": "not_supported",
+    "message": "Room results are not supported yet."
    }
   },
   "expect": "valid"
