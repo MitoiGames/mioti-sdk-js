@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>MIOTI SDK sample</title>
+    <!-- Copy dist/mioti-sdk.iife.js next to index.html. It defines the global `Mioti`. -->
+    <script src="mioti-sdk.iife.js"></script>
+    <style>
+      body { font: 16px system-ui; background: #123; color: #eee; margin: 1rem; }
+      li.fail { color: #f88; }
+    </style>
+  </head>
+  <body>
+    <h1>SDK sample</h1>
+    <p id="mode"></p>
+    <ul id="log"></ul>
+    <script>
+      // Saves, loads, submits a score and reads the leaderboard, logging each step.
+      const log = (name, value, failed) => {
+        const li = document.createElement('li');
+        li.id = name;
+        li.textContent = `${name}: ${value}`;
+        if (failed) li.className = 'fail';
+        document.getElementById('log').append(li);
+      };
+      const step = async (name, run) => {
+        try {
+          log(name, JSON.stringify(await run()));
+        } catch (error) {
+          log(name, error.code || error.message, true);
+        }
+      };
+      (async () => {
+        document.getElementById('mode').textContent = Mioti.getMioti().mode;
+        await step('ready', async () => (await Mioti.ready()).signedIn);
+        await step('save', async () => (await Mioti.save(0, 'hello')).version);
+        await step('load', async () => (await Mioti.load(0)).data);
+        await step('binary', async () => {
+          await Mioti.save(1, new Uint8Array([1, 2, 3]).buffer);
+          return Array.from(new Uint8Array((await Mioti.load(1)).data));
+        });
+        await step('score', async () => (await Mioti.submitScore('main', 42)).isNewBest);
+        await step('leaderboard', async () => (await Mioti.getLeaderboard('main')).map((e) => e.score));
+        log('done', 'yes');
+      })();
+    </script>
+  </body>
+</html>

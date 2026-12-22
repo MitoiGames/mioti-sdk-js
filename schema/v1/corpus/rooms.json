@@ -1,0 +1,825 @@
+[
+ {
+  "name": "create",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  },
+  "expect": "valid",
+  "role": "new"
+ },
+ {
+  "name": "create public",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "public": true
+  },
+  "expect": "valid",
+  "role": "new"
+ },
+ {
+  "name": "create a six-seat room",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "maxPlayers": 6
+  },
+  "expect": "valid",
+  "role": "new"
+ },
+ {
+  "name": "create with maxPlayers 5",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "maxPlayers": 5
+  },
+  "expect": "valid",
+  "role": "new"
+ },
+ {
+  "name": "create with maxPlayers as a string",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "maxPlayers": "6"
+  },
+  "expect": "valid",
+  "role": "new"
+ },
+ {
+  "name": "create with public as a string",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "public": "yes"
+  },
+  "expect": "valid",
+  "role": "new"
+ },
+ {
+  "name": "create with directFirst",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "directFirst": true
+  },
+  "expect": "valid",
+  "role": "new"
+ },
+ {
+  "name": "create with null resume",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "resume": null
+  },
+  "expect": "valid",
+  "role": "new"
+ },
+ {
+  "name": "create without ticket",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create"
+  },
+  "expect": "ticket",
+  "role": "new"
+ },
+ {
+  "name": "create short ticket",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  },
+  "expect": "ticket",
+  "role": "new"
+ },
+ {
+  "name": "create long ticket",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  },
+  "expect": "ticket",
+  "role": "new"
+ },
+ {
+  "name": "create ticket with a bad character",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT="
+  },
+  "expect": "ticket",
+  "role": "new"
+ },
+ {
+  "name": "create numeric ticket",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": 12345
+  },
+  "expect": "ticket",
+  "role": "new"
+ },
+ {
+  "name": "create resume without code",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "resume": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+  },
+  "expect": "not_found",
+  "role": "new"
+ },
+ {
+  "name": "create bad resume",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "code": "ABCDEFG",
+   "resume": "short"
+  },
+  "expect": "resume_denied",
+  "role": "new"
+ },
+ {
+  "name": "create numeric resume",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "code": "ABCDEFG",
+   "resume": 5
+  },
+  "expect": "resume_denied",
+  "role": "new"
+ },
+ {
+  "name": "join",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "code": "ABCDEFG"
+  },
+  "expect": "valid",
+  "role": "new"
+ },
+ {
+  "name": "join by the old room field",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "room": "ABCDEFG"
+  },
+  "expect": "valid",
+  "role": "new"
+ },
+ {
+  "name": "join with a lower-case code",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "code": "abcdefg"
+  },
+  "expect": "valid",
+  "role": "new"
+ },
+ {
+  "name": "join with spaces around the code",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "code": " ABCDEFG "
+  },
+  "expect": "valid",
+  "role": "new"
+ },
+ {
+  "name": "join with the code in a list",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "code": [
+    "ABCDEFG"
+   ]
+  },
+  "expect": "not_found",
+  "role": "new"
+ },
+ {
+  "name": "join with a number for a code",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "code": 2345678
+  },
+  "expect": "not_found",
+  "role": "new"
+ },
+ {
+  "name": "join with an empty code",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "code": ""
+  },
+  "expect": "not_found",
+  "role": "new"
+ },
+ {
+  "name": "join by discovery with an empty code",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "code": "",
+   "discover": true
+  },
+  "expect": "valid",
+  "role": "new"
+ },
+ {
+  "name": "join with directFirst",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "code": "ABCDEFG",
+   "directFirst": true
+  },
+  "expect": "valid",
+  "role": "new"
+ },
+ {
+  "name": "join by discovery",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "discover": true
+  },
+  "expect": "valid",
+  "role": "new"
+ },
+ {
+  "name": "join without code or discovery",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  },
+  "expect": "not_found",
+  "role": "new"
+ },
+ {
+  "name": "join with discover false",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "discover": false
+  },
+  "expect": "not_found",
+  "role": "new"
+ },
+ {
+  "name": "join with discover as a string",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "discover": "yes"
+  },
+  "expect": "not_found",
+  "role": "new"
+ },
+ {
+  "name": "join code with 1",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "code": "ABCDEF1"
+  },
+  "expect": "not_found",
+  "role": "new"
+ },
+ {
+  "name": "join code of 8 characters",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "code": "ABCDEFGH"
+  },
+  "expect": "not_found",
+  "role": "new"
+ },
+ {
+  "name": "join numeric code",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "code": 2345671
+  },
+  "expect": "not_found",
+  "role": "new"
+ },
+ {
+  "name": "join without ticket",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "code": "ABCDEFG"
+  },
+  "expect": "ticket",
+  "role": "new"
+ },
+ {
+  "name": "join bad resume",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "code": "ABCDEFG",
+   "resume": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+  },
+  "expect": "resume_denied",
+  "role": "new"
+ },
+ {
+  "name": "signal from the host",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "signal",
+   "to": "g00000000001",
+   "data": {
+    "type": "offer",
+    "sdp": "v=0"
+   }
+  },
+  "expect": "valid",
+  "role": "host"
+ },
+ {
+  "name": "signal by the old guest field",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "signal",
+   "guest": "g00000000001",
+   "data": {
+    "type": "offer",
+    "sdp": "v=0"
+   }
+  },
+  "expect": "valid",
+  "role": "host"
+ },
+ {
+  "name": "signal by the old signal field",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "signal",
+   "to": "g00000000001",
+   "signal": {
+    "type": "offer",
+    "sdp": "v=0"
+   }
+  },
+  "expect": "valid",
+  "role": "host"
+ },
+ {
+  "name": "signal from a guest",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "signal",
+   "to": "host",
+   "data": {
+    "type": "answer",
+    "sdp": "v=0"
+   }
+  },
+  "expect": "valid",
+  "role": "guest"
+ },
+ {
+  "name": "signal without data",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "signal",
+   "to": "g00000000001"
+  },
+  "expect": "invalid",
+  "role": "host"
+ },
+ {
+  "name": "signal with null data",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "signal",
+   "to": "g00000000001",
+   "data": null
+  },
+  "expect": "invalid",
+  "role": "host"
+ },
+ {
+  "name": "signal with array data",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "signal",
+   "to": "g00000000001",
+   "data": [
+    1
+   ]
+  },
+  "expect": "invalid",
+  "role": "host"
+ },
+ {
+  "name": "signal with string data",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "signal",
+   "to": "g00000000001",
+   "data": "offer"
+  },
+  "expect": "invalid",
+  "role": "host"
+ },
+ {
+  "name": "lock",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "lock"
+  },
+  "expect": "valid",
+  "role": "host"
+ },
+ {
+  "name": "lock true",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "lock",
+   "locked": true
+  },
+  "expect": "valid",
+  "role": "host"
+ },
+ {
+  "name": "unlock",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "lock",
+   "locked": false
+  },
+  "expect": "valid",
+  "role": "host"
+ },
+ {
+  "name": "lock by the old lock field",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "lock",
+   "lock": false
+  },
+  "expect": "valid",
+  "role": "host"
+ },
+ {
+  "name": "lock with a string",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "lock",
+   "locked": "yes"
+  },
+  "expect": "invalid",
+  "role": "host"
+ },
+ {
+  "name": "lock with a number",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "lock",
+   "locked": 1
+  },
+  "expect": "invalid",
+  "role": "host"
+ },
+ {
+  "name": "leave",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "leave"
+  },
+  "expect": "valid",
+  "role": "host"
+ },
+ {
+  "name": "leave as a guest",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "leave"
+  },
+  "expect": "valid",
+  "role": "guest"
+ },
+ {
+  "name": "ping",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "ping"
+  },
+  "expect": "valid",
+  "role": "host"
+ },
+ {
+  "name": "unknown type",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "kick"
+  },
+  "expect": "invalid",
+  "role": "host"
+ },
+ {
+  "name": "disconnect is internal",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "disconnect"
+  },
+  "expect": "invalid",
+  "role": "host"
+ },
+ {
+  "name": "no type",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  },
+  "expect": "invalid",
+  "role": "host"
+ },
+ {
+  "name": "array frame",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": [
+   {
+    "type": "ping"
+   }
+  ],
+  "expect": "invalid",
+  "role": "host"
+ },
+ {
+  "name": "null frame",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": null,
+  "expect": "invalid",
+  "role": "host"
+ },
+ {
+  "name": "number frame",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": 5,
+  "expect": "invalid",
+  "role": "host"
+ },
+ {
+  "name": "frame of 16000 bytes",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "signal",
+   "to": "g00000000001",
+   "data": {
+    "sdp": {
+     "$repeat": "x",
+     "count": 15945
+    }
+   }
+  },
+  "expect": "valid",
+  "role": "host"
+ },
+ {
+  "name": "frame of 16001 bytes",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "signal",
+   "to": "g00000000001",
+   "data": {
+    "sdp": {
+     "$repeat": "x",
+     "count": 15946
+    }
+   }
+  },
+  "expect": "invalid",
+  "role": "host"
+ },
+ {
+  "name": "frame that isn't JSON",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": null,
+  "expect": "invalid",
+  "role": "host",
+  "raw": "{type:"
+ },
+ {
+  "name": "empty frame",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": null,
+  "expect": "invalid",
+  "role": "host",
+  "raw": ""
+ },
+ {
+  "name": "room",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "room",
+   "code": "ABCDEFG",
+   "room": "ABCDEFG",
+   "id": "host",
+   "host": true,
+   "resume": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+   "locked": false
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "room for a guest",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "room",
+   "code": "ABCDEFG",
+   "id": "Zx9_-a1b2c3d",
+   "host": false,
+   "resume": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+   "locked": true
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "room without resume",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "room",
+   "code": "ABCDEFG",
+   "id": "host",
+   "host": true,
+   "locked": false
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "guest",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "guest",
+   "id": "Zx9_-a1b2c3d",
+   "guest": "Zx9_-a1b2c3d"
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "guest direct first",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "guest",
+   "id": "Zx9_-a1b2c3d",
+   "directFirst": true
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "guest direct first false",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "guest",
+   "id": "Zx9_-a1b2c3d",
+   "directFirst": false
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "relayed signal",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "signal",
+   "from": "host",
+   "to": "Zx9_-a1b2c3d",
+   "data": {
+    "type": "offer",
+    "sdp": "v=0"
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "relayed signal without from",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "signal",
+   "to": "host",
+   "data": {}
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "lock state",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "lock",
+   "locked": true
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "pong",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "pong"
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "left",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "left",
+   "id": "Zx9_-a1b2c3d"
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "closed",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "closed"
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "error",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "error",
+   "error": "full"
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "error with an unknown code",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "error",
+   "error": "boom"
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "error as an object",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "error",
+   "error": {
+    "code": "full"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "unknown server type",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "hello"
+  },
+  "expect": "invalid"
+ }
+]

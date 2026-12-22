@@ -1,0 +1,54 @@
+{
+  "name": "@mioti/sdk",
+  "version": "0.1.0",
+  "description": "The MIOTI Games browser SDK: saves, scores, leaderboards and multiplayer rooms, with a mock mode and the protocol JSON Schema.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MitoiGames/mioti-sdk-js.git"
+  },
+  "main": "dist/mioti-sdk.js",
+  "module": "dist/mioti-sdk.js",
+  "types": "dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/mioti-sdk.js"
+    },
+    "./multiplayer.js": "./dist/multiplayer.js",
+    "./mioti-sdk.iife.js": "./dist/mioti-sdk.iife.js",
+    "./schema/v1/*": "./schema/v1/*",
+    "./package.json": "./package.json",
+    "./schema/test/protocol.mjs": {
+      "types": "./schema/test/protocol.d.mts",
+      "default": "./schema/test/protocol.mjs"
+    }
+  },
+  "files": [
+    "dist",
+    "schema/v1",
+    "schema/test",
+    "schema/README.md",
+    "MULTIPLAYER.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "esbuild": "^0.28.2",
+    "fast-check": "^5.0.0",
+    "jsdom": "^31.3.0",
+    "typescript": "~6.0",
+    "vitest": "^5.1.2"
+  }
+}

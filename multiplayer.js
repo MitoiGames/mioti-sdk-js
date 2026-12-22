@@ -1,0 +1,288 @@
+// Optional ES module. Copy next to mioti-sdk.js. One host, up to three guests.
+// All peer inputs are untrusted. Only the host should advance the game simulation.
+import * as sdk from './mioti-sdk.js';
+const { multiplayerConfig } = sdk;
+export const invitedRoom = async () => (await sdk.multiplayerInvite?.().catch(() => null))?.code ?? null;
+const displayInvite = code => sdk.multiplayerInvite?.(code).catch(() => {});
+
+const encoder = new TextEncoder();
+function fits(data) {
+  return typeof data === 'string' && data.length <= 16384 && encoder.encode(data).length <= 16384;
+}
+function writable(channel) {
+  return channel?.readyState === 'open' && channel.bufferedAmount <= 65536;
+}
+
+export async function openRoom(options = {}) {
+  const { code, discover = false, publicRoom = false, maxPlayers = 4, relayOnly = false,
+    onMessage = () => {}, onPeer = () => {}, onStatus = () => {} } = options;
+  const creating = code === undefined && !discover;
+  const peers = new Map();
+  let socket, resume, closed = false, retry = 0, ping, pongDeadline, reconnectTimer;
+  let roomCode = code?.trim().toUpperCase(), playerId, locked = false;
+  let guestTimeout, guestFailures = 0;
+  const sendSignal = m => {
+    if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(m));
+  };
+  function drop(id) {
+    const peer = peers.get(id);
+    if (!peer) return;
+    peers.delete(id);
+    clearTimeout(peer.fallback);
+    peer.pc.close();
+    if (peer.open) onPeer(id, false);
+  }
+  const room = {
+    get code() { return roomCode; },
+    get id() { return playerId; },
+    get isHost() { return playerId === 'host'; },
+    get locked() { return locked; },
+    get peers() { return [...peers.keys()].filter(id => peers.get(id).open); },
+    send(id, message) {
+      const ch = peers.get(id)?.channel;
+      if (!writable(ch)) return false;
+      const json = JSON.stringify(message);
+      if (!fits(json)) return false;
+      ch.send(json);
+      return true;
+    },
+    broadcast(message) {
+      // Encode a simulation update once, regardless of room size.
+      let json;
+      for (const peer of peers.values()) {
+        if (!peer.open || !writable(peer.channel)) continue;
+        if (json === undefined) {
+          json = JSON.stringify(message);
+          if (!fits(json)) return;
+        }
+        peer.channel.send(json);
+      }
+    },
+    lock(value = true) {
+      if (!room.isHost) throw new Error('Only the host can lock a room.');
+      sendSignal({type:'lock', locked:Boolean(value)});
+    },
+    async transport(id) {
+      const stats = await peers.get(id)?.pc.getStats();
+      if (!stats) return null;
+      for (const s of stats.values()) {
+        if (s.type === 'transport' && s.selectedCandidatePairId) {
+          const pair = stats.get(s.selectedCandidatePairId);
+          return stats.get(pair.localCandidateId)?.candidateType ?? null;
+        }
+      }
+      return null;
+    },
+    reconnect() { if (!closed) socket?.close(); },
+    close() {
+      if (closed) return;
+      closed = true;
+      if (room.isHost) displayInvite(null);
+      stopHeartbeat();
+      clearTimeout(reconnectTimer);
+      sendSignal({type:'leave'});
+      socket?.close();
+      for (const id of peers.keys()) drop(id);
+      onStatus('closed');
+    },
+  };
+
+  function guestFailure() {
+    if (closed || room.isHost || socket?.readyState !== WebSocket.OPEN) return;
+    clearTimeout(guestTimeout);
+    // An admitted socket is not proof of a working data channel. Bound retries
+    // even when signaling works but this network blocks both WebRTC paths.
+    if (++guestFailures > 1) {
+      onStatus('negotiation_failed');
+      room.close();
+    } else room.reconnect();
+  }
+
+  function stopHeartbeat() {
+    clearTimeout(guestTimeout);
+    clearInterval(ping);
+    clearTimeout(pongDeadline);
+    pongDeadline = undefined;
+    globalThis.removeEventListener?.('online', checkSocket);
+  }
+  function checkSocket() {
+    if (closed || socket?.readyState !== WebSocket.OPEN || pongDeadline !== undefined) return;
+    sendSignal({type:'ping'});
+    pongDeadline = setTimeout(() => room.reconnect(), 15000);
+  }
+
+  function peer(id, iceServers, direct) {
+    drop(id);
+    const pc = new RTCPeerConnection({iceServers, iceTransportPolicy: relayOnly ? 'relay' : 'all'});
+    const p = {pc, direct, open:false};
+    peers.set(id, p);
+    function attach(channel) {
+      if (p.channel || peers.get(id) !== p) return channel.close();
+      p.channel = channel;
+      channel.onopen = () => {
+        if (peers.get(id) !== p) return;
+        clearTimeout(p.fallback);
+        clearTimeout(guestTimeout);
+        guestFailures = 0;
+        p.open = true;
+        onPeer(id, true);
+      };
+      channel.onmessage = e => {
+        if (peers.get(id) !== p || p.channel !== channel || !fits(e.data)) return;
+        let value;
+        try { value = JSON.parse(e.data); } catch { return; }
+        onMessage(id, value);
+      };
+      channel.onclose = () => {
+        if (peers.get(id) !== p) return;
+        // The host may replace an unfinished direct attempt with a relay offer.
+        if (!p.open && p.direct) return;
+        drop(id);
+        if (!room.isHost) guestFailure();
+      };
+    }
+    if (room.isHost) attach(pc.createDataChannel('game'));
+    else pc.ondatachannel = e => attach(e.channel);
+    pc.onconnectionstatechange = () => {
+      if (pc.connectionState !== 'failed' || peers.get(id) !== p) return;
+      if (p.direct && !p.open) return; // The host's fallback timer owns this attempt.
+      // A failed guest should never tear down other players' connections.
+      drop(id);
+      if (!room.isHost) guestFailure();
+      else onStatus('peer_unavailable');
+    };
+    return p;
+  }
+
+  // Exchange one description per direction instead of forwarding each candidate.
+  async function describe(id, p) {
+    const {pc, direct} = p;
+    const owner = socket;
+    await pc.setLocalDescription();
+    if (pc.iceGatheringState !== 'complete') await new Promise(resolve => {
+      const timer = setTimeout(resolve, direct ? 1200 : 4500);
+      pc.onicegatheringstatechange = () => {
+        if (pc.iceGatheringState === 'complete') { clearTimeout(timer); resolve(); }
+      };
+    });
+    if (owner !== socket || peers.get(id) !== p) return;
+    const {type, sdp} = pc.localDescription;
+    sendSignal({type:'signal', to:id, data:{type, sdp, ...(direct ? {direct:true} : {})}});
+  }
+
+  async function connect() {
+    const {signalingUrl, ticket, iceServers} = await multiplayerConfig();
+    const stun = iceServers.filter(s => typeof s.urls === 'string' && s.urls.startsWith('stun:'));
+    let servers = iceServers, issued = Date.now(), refreshing;
+    async function withRelay() {
+      // Guests may join long after the host received temporary credentials.
+      // Refresh only when needed, sharing one request across simultaneous arrivals.
+      if (Date.now() - issued < 180000) return servers;
+      refreshing ??= multiplayerConfig().then(result => {
+        servers = result.iceServers;
+        issued = Date.now();
+        return servers;
+      }).finally(() => { refreshing = undefined; });
+      return refreshing;
+    }
+    if (closed) return;
+    if (!signalingUrl.startsWith('wss://')) throw new Error('Secure signaling required.');
+    return new Promise((resolve, reject) => {
+      const ws = socket = new WebSocket(signalingUrl);
+      let admitted = false;
+      async function offer(id, direct, fallbackFor) {
+        const previous = peers.get(id);
+        const config = direct ? stun : await withRelay();
+        if (closed || ws !== socket || ws.readyState !== WebSocket.OPEN || peers.get(id) !== previous) return;
+        if (fallbackFor && (fallbackFor.open || fallbackFor !== previous)) return;
+        const p = peer(id, config, direct);
+        if (direct) {
+          // One bounded retry for this guest, with TURN available on both sides.
+          p.fallback = setTimeout(() => {
+            if (!p.open && peers.get(id) === p)
+              offer(id, false, p).catch(() => onStatus('negotiation_failed'));
+          }, 4500);
+        }
+        await describe(id, p);
+      }
+      const timer = setTimeout(() => ws.close(), 12000);
+      ws.onopen = () => sendSignal({
+        type:creating ? 'create' : 'join', ticket, code:roomCode, resume, discover, public:publicRoom,
+        ...(creating && maxPlayers === 6 ? {maxPlayers} : {}),
+        directFirst:!relayOnly && stun.length > 0
+      });
+      ws.onmessage = async e => {
+        if (closed || ws !== socket) return;
+        try {
+          const m = JSON.parse(e.data);
+          if (m.type === 'error') {
+            if (!admitted) { reject(new Error(m.error)); ws.close(); }
+            else {
+              onStatus(m.error);
+              if (m.error === 'expired' || m.error === 'limited') room.close();
+            }
+          } else if (m.type === 'room') {
+            clearTimeout(timer);
+            admitted = true;
+            roomCode = m.code;
+            playerId = m.id;
+            locked = m.locked;
+            if (room.isHost) displayInvite(roomCode);
+            resume = m.resume;
+            retry = 0;
+            // Public hosts still reclaim expired reservations promptly for discovery.
+            ping = setInterval(checkSocket, room.isHost && publicRoom ? 90000 : 240000);
+            globalThis.addEventListener?.('online', checkSocket);
+            if (!room.isHost) guestTimeout = setTimeout(guestFailure, 25000);
+            resolve();
+            onStatus('connected');
+          } else if (m.type === 'pong') {
+            clearTimeout(pongDeadline);
+            pongDeadline = undefined;
+          } else if (m.type === 'guest' && room.isHost) {
+            await offer(m.id, !relayOnly && m.directFirst === true && stun.length > 0);
+          } else if (m.type === 'signal') {
+            if (room.isHost && m.data.type === 'answer') {
+              const p = peers.get(m.from);
+              if (p && p.direct === (m.data.direct === true)) await p.pc.setRemoteDescription(m.data);
+            } else if (!room.isHost && m.from === 'host' && m.data.type === 'offer') {
+              const direct = !relayOnly && m.data.direct === true;
+              const config = direct ? stun : await withRelay();
+              if (closed || ws !== socket || ws.readyState !== WebSocket.OPEN) return;
+              const p = peer('host', config, direct);
+              await p.pc.setRemoteDescription(m.data);
+              await describe('host', p);
+            }
+          } else if (m.type === 'left') drop(m.id);
+          else if (m.type === 'closed') room.close();
+          else if (m.type === 'lock') { locked = m.locked; onStatus(locked ? 'locked' : 'unlocked'); }
+        } catch { onStatus('negotiation_failed'); }
+      };
+      ws.onclose = () => {
+        clearTimeout(timer);
+        if (ws !== socket) return;
+        stopHeartbeat();
+        if (!admitted) return reject(new Error('connection_failed'));
+        if (!closed) retryConnection();
+      };
+    });
+  }
+  function retryConnection(error) {
+    if (closed) return;
+    if (['expired','not_found','resume_denied','limited'].includes(error?.message)) {
+      onStatus(error.message);
+      room.close();
+      return;
+    }
+    if (++retry > 5) { room.close(); return; }
+    onStatus('reconnecting');
+    reconnectTimer = setTimeout(() => connect().catch(retryConnection), Math.min(5000, 500 * 2**retry));
+  }
+  await connect();
+  return room;
+}
+
+export const createRoom = options => openRoom({...options, code:undefined, discover:false});
+export const joinRoom = (code, options) => openRoom({...options, code, discover:false});
+export const quickJoin = options => openRoom({...options, code:undefined, discover:true});
+export const findRoom = quickJoin;

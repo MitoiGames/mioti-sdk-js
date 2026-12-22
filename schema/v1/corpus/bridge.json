@@ -1,0 +1,2118 @@
+[
+ {
+  "name": "ready",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "ready",
+   "payload": {}
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "id of 64 characters",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "type": "ready",
+   "payload": {}
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "id of 65 characters",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "type": "ready",
+   "payload": {}
+  },
+  "expect": "ignored"
+ },
+ {
+  "name": "empty id",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "",
+   "type": "ready",
+   "payload": {}
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "numeric id",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": 1,
+   "type": "ready",
+   "payload": {}
+  },
+  "expect": "ignored"
+ },
+ {
+  "name": "missing id",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "type": "ready",
+   "payload": {}
+  },
+  "expect": "ignored"
+ },
+ {
+  "name": "protocol 2",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 2,
+   "id": "a1",
+   "type": "ready",
+   "payload": {}
+  },
+  "expect": "ignored"
+ },
+ {
+  "name": "protocol as a string",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": "1",
+   "id": "a1",
+   "type": "ready",
+   "payload": {}
+  },
+  "expect": "ignored"
+ },
+ {
+  "name": "unknown type",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "submitScore",
+   "payload": {}
+  },
+  "expect": "ignored"
+ },
+ {
+  "name": "missing type",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "payload": {}
+  },
+  "expect": "ignored"
+ },
+ {
+  "name": "init-ack is not a request",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "init-ack"
+  },
+  "expect": "ignored"
+ },
+ {
+  "name": "array message",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": [
+   1
+  ],
+  "expect": "ignored"
+ },
+ {
+  "name": "string message",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": "ready",
+  "expect": "ignored"
+ },
+ {
+  "name": "null message",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": null,
+  "expect": "ignored"
+ },
+ {
+  "name": "extra envelope field",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "ready",
+   "payload": {},
+   "extra": true
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "missing payload",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "ready"
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "null payload",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "ready",
+   "payload": null
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "array payload",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "ready",
+   "payload": []
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "string payload",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "ready",
+   "payload": "x"
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "ready with extra fields",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "ready",
+   "payload": {
+    "x": 1
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "player with extra fields",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "player",
+   "payload": {
+    "x": 1
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "list with extra fields",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "list",
+   "payload": {
+    "x": 1
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "player",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "player",
+   "payload": {}
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "list",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "list",
+   "payload": {}
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "save text",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": "x"
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "save slot 4",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 4,
+    "data": "x"
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "save slot 5",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 5,
+    "data": "x"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "save slot -1",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": -1,
+    "data": "x"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "save slot 1.5",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 1.5,
+    "data": "x"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "save slot as a string",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": "0",
+    "data": "x"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "save without slot",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "data": "x"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "save without data",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "save number data",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": 5
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "save null data",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": null
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "save object data",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": {
+     "a": 1
+    }
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "save empty text",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": ""
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "save binary",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": {
+     "$binary": 3
+    }
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "save empty binary",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": {
+     "$binary": 0
+    }
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "save binary at the limit",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": {
+     "$binary": 5242880
+    }
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "save binary over the limit",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": {
+     "$binary": 5242881
+    }
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "save text at the limit",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": {
+     "$repeat": "a",
+     "count": 5242880
+    }
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "save text over the length limit",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": {
+     "$repeat": "a",
+     "count": 5242881
+    }
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "save text within the length but over 5 MiB as UTF-8",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": {
+     "$repeat": "\u00e9",
+     "count": 5242880
+    }
+   }
+  },
+  "expect": "too_large"
+ },
+ {
+  "name": "save expectedVersion 0",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": "x",
+    "expectedVersion": 0
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "save expectedVersion at the limit",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": "x",
+    "expectedVersion": 9007199254740991
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "save expectedVersion over the limit",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": "x",
+    "expectedVersion": 9007199254740992
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "save expectedVersion -1",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": "x",
+    "expectedVersion": -1
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "save expectedVersion 1.5",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": "x",
+    "expectedVersion": 1.5
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "save expectedVersion as a string",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": "x",
+    "expectedVersion": "1"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "save with an extra field",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": "x",
+    "extra": 1
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "load",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "load",
+   "payload": {
+    "slot": 0
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "load slot 4",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "load",
+   "payload": {
+    "slot": 4
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "load slot 5",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "load",
+   "payload": {
+    "slot": 5
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "load without slot",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "load",
+   "payload": {}
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "load slot as a string",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "load",
+   "payload": {
+    "slot": "1"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "delete",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "delete",
+   "payload": {
+    "slot": 0
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "delete slot 4",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "delete",
+   "payload": {
+    "slot": 4
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "delete slot 5",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "delete",
+   "payload": {
+    "slot": 5
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "delete without slot",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "delete",
+   "payload": {}
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "delete slot as a string",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "delete",
+   "payload": {
+    "slot": "1"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "score",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "score",
+   "payload": {
+    "board": "main",
+    "score": 10
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "score 0",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "score",
+   "payload": {
+    "board": "main",
+    "score": 0
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "score at the limit",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "score",
+   "payload": {
+    "board": "main",
+    "score": 9007199254740991
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "score over the limit",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "score",
+   "payload": {
+    "board": "main",
+    "score": 9007199254740992
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "score -1",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "score",
+   "payload": {
+    "board": "main",
+    "score": -1
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "score 1.5",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "score",
+   "payload": {
+    "board": "main",
+    "score": 1.5
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "score as a string",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "score",
+   "payload": {
+    "board": "main",
+    "score": "10"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "score without score",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "score",
+   "payload": {
+    "board": "main"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "score without board",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "score",
+   "payload": {
+    "score": 1
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "board of 32 characters",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "score",
+   "payload": {
+    "board": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "score": 10
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "board of 33 characters",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "score",
+   "payload": {
+    "board": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "score": 10
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "empty board",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "score",
+   "payload": {
+    "board": "",
+    "score": 10
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "board with digits and hyphens",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "score",
+   "payload": {
+    "board": "wins-2v2",
+    "score": 10
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "board with capitals",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "score",
+   "payload": {
+    "board": "Main",
+    "score": 10
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "board with an underscore",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "score",
+   "payload": {
+    "board": "a_b",
+    "score": 10
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "board with a space",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "score",
+   "payload": {
+    "board": "a b",
+    "score": 10
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "leaderboard",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "leaderboard",
+   "payload": {
+    "board": "main",
+    "limit": 10
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "leaderboard limit 1",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "leaderboard",
+   "payload": {
+    "board": "main",
+    "limit": 1
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "leaderboard limit 50",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "leaderboard",
+   "payload": {
+    "board": "main",
+    "limit": 50
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "leaderboard limit 0",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "leaderboard",
+   "payload": {
+    "board": "main",
+    "limit": 0
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "leaderboard limit 51",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "leaderboard",
+   "payload": {
+    "board": "main",
+    "limit": 51
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "leaderboard limit 10.5",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "leaderboard",
+   "payload": {
+    "board": "main",
+    "limit": 10.5
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "leaderboard without limit",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "leaderboard",
+   "payload": {
+    "board": "main"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "leaderboard bad board",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "leaderboard",
+   "payload": {
+    "board": "Main",
+    "limit": 10
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "multiplayer.config",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.config",
+   "payload": {
+    "version": 1
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "multiplayer.config without version",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.config",
+   "payload": {}
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "multiplayer.config version 2",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.config",
+   "payload": {
+    "version": 2
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "multiplayer.config version as a string",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.config",
+   "payload": {
+    "version": "1"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "multiplayer.config with an extra field",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.config",
+   "payload": {
+    "version": 1,
+    "x": 1
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "multiplayer.invite read",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.invite",
+   "payload": {}
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "multiplayer.invite hide",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.invite",
+   "payload": {
+    "code": null
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "multiplayer.invite show",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.invite",
+   "payload": {
+    "code": "ABCDEFG"
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "multiplayer.invite digits",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.invite",
+   "payload": {
+    "code": "2345678"
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "multiplayer.invite lower case",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.invite",
+   "payload": {
+    "code": "abcdefg"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "multiplayer.invite with 1",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.invite",
+   "payload": {
+    "code": "ABCDEF1"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "multiplayer.invite with O",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.invite",
+   "payload": {
+    "code": "ABCDEFO"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "multiplayer.invite with I",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.invite",
+   "payload": {
+    "code": "ABCDEFI"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "multiplayer.invite 8 characters",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.invite",
+   "payload": {
+    "code": "ABCDEFGH"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "multiplayer.invite 6 characters",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.invite",
+   "payload": {
+    "code": "ABCDEF"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "multiplayer.invite number",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.invite",
+   "payload": {
+    "code": 2345678
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "multiplayer.invite other field",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.invite",
+   "payload": {
+    "x": 1
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "multiplayer.invite code and another field",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.invite",
+   "payload": {
+    "code": null,
+    "x": 1
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "ready signed in",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.ready",
+  "value": {
+   "protocol": 1,
+   "signedIn": true,
+   "player": {
+    "displayName": "Ana"
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "ready guest",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.ready",
+  "value": {
+   "protocol": 1,
+   "signedIn": false,
+   "player": null
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "ready protocol 2",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.ready",
+  "value": {
+   "protocol": 2,
+   "signedIn": false,
+   "player": null
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "ready without player",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.ready",
+  "value": {
+   "protocol": 1,
+   "signedIn": true
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "player",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.player",
+  "value": {
+   "displayName": "Ana"
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "player null",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.player",
+  "value": null,
+  "expect": "valid"
+ },
+ {
+  "name": "player empty name",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.player",
+  "value": {
+   "displayName": ""
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "player name of 65 characters",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.player",
+  "value": {
+   "displayName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "save meta",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.save",
+  "value": {
+   "slot": 0,
+   "version": 1,
+   "updatedAt": "2026-12-21T10:00:00.000Z",
+   "sizeBytes": 5
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "save meta version 0",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.save",
+  "value": {
+   "slot": 0,
+   "version": 0,
+   "updatedAt": "2026-12-21T10:00:00.000Z",
+   "sizeBytes": 5
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "save meta without updatedAt",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.save",
+  "value": {
+   "slot": 0,
+   "version": 1,
+   "sizeBytes": 5
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "save meta bad time",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.save",
+  "value": {
+   "slot": 0,
+   "version": 1,
+   "updatedAt": "yesterday",
+   "sizeBytes": 5
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "load empty",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.load",
+  "value": null,
+  "expect": "valid"
+ },
+ {
+  "name": "load text",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.load",
+  "value": {
+   "meta": {
+    "slot": 0,
+    "version": 1,
+    "updatedAt": "2026-12-21T10:00:00.000Z",
+    "sizeBytes": 5
+   },
+   "data": "hello"
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "load binary",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.load",
+  "value": {
+   "meta": {
+    "slot": 0,
+    "version": 1,
+    "updatedAt": "2026-12-21T10:00:00.000Z",
+    "sizeBytes": 5
+   },
+   "data": {
+    "$binary": 5
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "load without meta",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.load",
+  "value": {
+   "data": "x"
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "list empty",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.list",
+  "value": [],
+  "expect": "valid"
+ },
+ {
+  "name": "list five",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.list",
+  "value": [
+   {
+    "slot": 0,
+    "version": 1,
+    "updatedAt": "2026-12-21T10:00:00.000Z",
+    "sizeBytes": 5
+   },
+   {
+    "slot": 1,
+    "version": 1,
+    "updatedAt": "2026-12-21T10:00:00.000Z",
+    "sizeBytes": 5
+   },
+   {
+    "slot": 2,
+    "version": 1,
+    "updatedAt": "2026-12-21T10:00:00.000Z",
+    "sizeBytes": 5
+   },
+   {
+    "slot": 3,
+    "version": 1,
+    "updatedAt": "2026-12-21T10:00:00.000Z",
+    "sizeBytes": 5
+   },
+   {
+    "slot": 4,
+    "version": 1,
+    "updatedAt": "2026-12-21T10:00:00.000Z",
+    "sizeBytes": 5
+   }
+  ],
+  "expect": "valid"
+ },
+ {
+  "name": "list six",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.list",
+  "value": [
+   {
+    "slot": 0,
+    "version": 1,
+    "updatedAt": "2026-12-21T10:00:00.000Z",
+    "sizeBytes": 5
+   },
+   {
+    "slot": 0,
+    "version": 1,
+    "updatedAt": "2026-12-21T10:00:00.000Z",
+    "sizeBytes": 5
+   },
+   {
+    "slot": 0,
+    "version": 1,
+    "updatedAt": "2026-12-21T10:00:00.000Z",
+    "sizeBytes": 5
+   },
+   {
+    "slot": 0,
+    "version": 1,
+    "updatedAt": "2026-12-21T10:00:00.000Z",
+    "sizeBytes": 5
+   },
+   {
+    "slot": 0,
+    "version": 1,
+    "updatedAt": "2026-12-21T10:00:00.000Z",
+    "sizeBytes": 5
+   },
+   {
+    "slot": 0,
+    "version": 1,
+    "updatedAt": "2026-12-21T10:00:00.000Z",
+    "sizeBytes": 5
+   }
+  ],
+  "expect": "invalid"
+ },
+ {
+  "name": "delete",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.delete",
+  "value": null,
+  "expect": "valid"
+ },
+ {
+  "name": "delete object",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.delete",
+  "value": {},
+  "expect": "invalid"
+ },
+ {
+  "name": "score result",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.score",
+  "value": {
+   "bestScore": 42,
+   "isNewBest": true
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "score result without isNewBest",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.score",
+  "value": {
+   "bestScore": 42
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "leaderboard empty",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.leaderboard",
+  "value": [],
+  "expect": "valid"
+ },
+ {
+  "name": "leaderboard entry",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.leaderboard",
+  "value": [
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   }
+  ],
+  "expect": "valid"
+ },
+ {
+  "name": "leaderboard rank 0",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.leaderboard",
+  "value": [
+   {
+    "rank": 0,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   }
+  ],
+  "expect": "invalid"
+ },
+ {
+  "name": "leaderboard 51 entries",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.leaderboard",
+  "value": [
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   },
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   }
+  ],
+  "expect": "invalid"
+ },
+ {
+  "name": "invite result none",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.invite",
+  "value": {
+   "code": null
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "invite result code",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.invite",
+  "value": {
+   "code": "ABCDEFG"
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "invite result missing code",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.invite",
+  "value": {},
+  "expect": "invalid"
+ },
+ {
+  "name": "config result",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.config",
+  "value": {
+   "signalingUrl": "wss://rooms.example/v1",
+   "ticket": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "iceServers": [
+    {
+     "urls": "stun:stun.example:443"
+    },
+    {
+     "urls": [
+      "turns:turn.example:443"
+     ],
+     "username": "u",
+     "credential": "c"
+    }
+   ]
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "config result https url",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.config",
+  "value": {
+   "signalingUrl": "https://rooms.example/v1",
+   "ticket": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "iceServers": []
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "config result short ticket",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.config",
+  "value": {
+   "signalingUrl": "wss://rooms.example/v1",
+   "ticket": "abc",
+   "iceServers": []
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "ok response",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/response",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "ok": true,
+   "payload": null
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "error response",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/response",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "ok": false,
+   "error": {
+    "code": "invalid",
+    "message": "The request is invalid."
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "version conflict response",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/response",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "ok": false,
+   "error": {
+    "code": "version_conflict",
+    "message": "m",
+    "currentVersion": 3
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "error response without error",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/response",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "ok": false
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "error response unknown code",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/response",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "ok": false,
+   "error": {
+    "code": "not_found",
+    "message": "m"
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "ok response without payload",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/response",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "ok": true
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "init",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/init",
+  "value": {
+   "mioti": 1,
+   "type": "init"
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "init-ack",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/initAck",
+  "value": {
+   "mioti": 1,
+   "type": "init-ack",
+   "sdk": "0.1.0"
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "init-ack wrong protocol",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/initAck",
+  "value": {
+   "mioti": 2,
+   "type": "init-ack"
+  },
+  "expect": "invalid"
+ }
+]

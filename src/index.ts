@@ -1,0 +1,226 @@
+/**
+ * mioti-sdk: cloud saves, scores and leaderboards for games on MIOTI Games.
+ *
+ * Inside the Play_Shell the SDK talks to the shell over `postMessage`. Opened directly (not in a
+ * frame), or with `?mioti-mock=1`, it runs in mock mode with local saves and a local leaderboard.
+ */
+
+import { MiotiError } from './errors';
+import { mockHandler } from './mock';
+import {
+  ERROR_CODES,
+  MAX_BYTES_PER_GAME,
+  PROTOCOL,
+  isBoard,
+  isRecord,
+  isScore,
+  isSlot,
+  type ErrorCode,
+  type LeaderboardEntry,
+  type PlayerInfo,
+  type Requests,
+  type RequestType,
+  type SaveData,
+  type SaveMeta,
+} from './protocol';
+
+export { MiotiError } from './errors';
+export type { ErrorCode, LeaderboardEntry, PlayerInfo, SaveData, SaveMeta } from './protocol';
+
+export const SDK_VERSION = '0.1.0';
+export const PROTOCOL_VERSION = PROTOCOL;
+/** Calls fail with `unavailable` after this long, including time waiting for the shell. */
+export const TIMEOUT_MS = 10_000;
+
+export interface MiotiSdk {
+  multiplayerInvite(code?: string | null): Promise<{ code: string | null }>;
+  multiplayerConfig(): Promise<Requests['multiplayer.config']['result']>;
+  /** Resolves once the platform is connected. */
+  ready(): Promise<{ protocol: 1; signedIn: boolean; player: PlayerInfo | null }>;
+  /** The signed-in Player, or `null` for a guest. */
+  player(): Promise<PlayerInfo | null>;
+  save(slot: number, data: SaveData, options?: { expectedVersion?: number }): Promise<SaveMeta>;
+  load(slot: number): Promise<{ meta: SaveMeta; data: SaveData } | null>;
+  listSaves(): Promise<SaveMeta[]>;
+  deleteSave(slot: number): Promise<void>;
+  /** Higher is better. Only a new personal best is kept. */
+  submitScore(board: string, score: number): Promise<{ bestScore: number; isNewBest: boolean }>;
+  getLeaderboard(board: string, options?: { limit?: number }): Promise<LeaderboardEntry[]>;
+  /** `bridge` inside the Play_Shell, `mock` otherwise. */
+  readonly mode: 'bridge' | 'mock';
+}
+
+type Send = <T extends RequestType>(type: T, payload: Requests[T]['payload']) => Promise<Requests[T]['result']>;
+
+function invalid(message: string): MiotiError {
+  return new MiotiError('invalid', message);
+}
+
+function build(send: Send, mode: 'bridge' | 'mock'): MiotiSdk {
+  const slot = (value: number) => {
+    if (!isSlot(value)) throw invalid('slot must be an integer from 0 to 4');
+  };
+  const board = (value: string) => {
+    if (!isBoard(value)) throw invalid('board must match ^[a-z0-9-]{1,32}$');
+  };
+  const guard = async <T>(check: () => void, call: () => Promise<T>) => {
+    check();
+    return call();
+  };
+  return {
+    mode,
+    multiplayerInvite: code => send('multiplayer.invite', code === undefined ? {} : { code }),
+    multiplayerConfig: () => send('multiplayer.config', { version: 1 }),
+    ready: () => send('ready', {}),
+    player: () => send('player', {}),
+    save: (s, data, options = {}) =>
+      guard(
+        () => {
+          slot(s);
+          if (typeof data !== 'string' && !(data instanceof ArrayBuffer)) throw invalid('data must be a string or an ArrayBuffer');
+          const size = typeof data === 'string' ? new TextEncoder().encode(data).length : data.byteLength;
+          if (size > MAX_BYTES_PER_GAME) throw new MiotiError('too_large', 'A save can be at most 5 MB.');
+          const expected = options.expectedVersion;
+          if (expected !== undefined && (!Number.isSafeInteger(expected) || expected < 0)) throw invalid('expectedVersion must be a whole number');
+        },
+        () => {
+          const payload: Requests['save']['payload'] = { slot: s, data };
+          if (options.expectedVersion !== undefined) payload.expectedVersion = options.expectedVersion;
+          return send('save', payload);
+        },
+      ),
+    load: (s) => guard(() => slot(s), () => send('load', { slot: s })),
+    listSaves: () => send('list', {}),
+    deleteSave: (s) => guard(() => slot(s), async () => void (await send('delete', { slot: s }))),
+    submitScore: (b, score) =>
+      guard(
+        () => {
+          board(b);
+          if (!isScore(score)) throw invalid('score must be a whole number from 0 to 2^53 - 1');
+        },
+        () => send('score', { board: b, score }),
+      ),
+    getLeaderboard: (b, options = {}) => {
+      const limit = options.limit ?? 10;
+      return guard(
+        () => {
+          board(b);
+          if (!Number.isInteger(limit) || limit < 1 || limit > 50) throw invalid('limit must be 1 to 50');
+        },
+        () => send('leaderboard', { board: b, limit }),
+      );
+    },
+  };
+}
+
+function randomId(): string {
+  const bytes = new Uint8Array(12);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+interface Pending {
+  resolve: (value: unknown) => void;
+  reject: (error: MiotiError) => void;
+  timer: ReturnType<typeof setTimeout>;
+}
+
+/** The SDK over `postMessage` to `win.parent`. */
+export function createBridge(win: Window = window): MiotiSdk {
+  let shellOrigin: string | null = null;
+  const queued: { id: string; message: unknown; transfer: Transferable[] }[] = [];
+  const pending = new Map<string, Pending>();
+
+  const post = (message: unknown, transfer: Transferable[]) => {
+    win.parent.postMessage(message, shellOrigin as string, transfer);
+  };
+
+  win.addEventListener('message', (event: MessageEvent) => {
+    // Only the frame's parent, and after the first `init`, only from that origin.
+    if (event.source !== win.parent || win.parent === win) return;
+    const data: unknown = event.data;
+    if (!isRecord(data) || data['mioti'] !== PROTOCOL) return;
+    if (data['type'] === 'init') {
+      if (shellOrigin === null) shellOrigin = event.origin;
+      if (event.origin !== shellOrigin) return;
+      post({ mioti: PROTOCOL, type: 'init-ack', sdk: SDK_VERSION }, []);
+      for (const item of queued.splice(0)) {
+        if (pending.has(item.id)) post(item.message, item.transfer);
+      }
+      return;
+    }
+    if (shellOrigin === null || event.origin !== shellOrigin) return;
+    const id = data['id'];
+    if (typeof id !== 'string') return;
+    const waiting = pending.get(id);
+    if (!waiting) return;
+    pending.delete(id);
+    clearTimeout(waiting.timer);
+    if (data['ok'] === true) {
+      waiting.resolve(data['payload']);
+    } else {
+      const error = isRecord(data['error']) ? data['error'] : {};
+      const code = ERROR_CODES.includes(error['code'] as ErrorCode) ? (error['code'] as ErrorCode) : 'unavailable';
+      const message = typeof error['message'] === 'string' ? error['message'] : 'The request failed.';
+      const current = typeof error['currentVersion'] === 'number' ? error['currentVersion'] : undefined;
+      waiting.reject(new MiotiError(code, message, current));
+    }
+  });
+
+  const send: Send = (type, payload) =>
+    new Promise((resolve, reject) => {
+      const id = randomId();
+      let transfer: Transferable[] = [];
+      let body: unknown = payload;
+      // Transfer a copy, so the game keeps its own buffer.
+      if (type === 'save' && (payload as Requests['save']['payload']).data instanceof ArrayBuffer) {
+        const p = payload as Requests['save']['payload'];
+        const copy = (p.data as ArrayBuffer).slice(0);
+        body = { ...p, data: copy };
+        transfer = [copy];
+      }
+      const message = { mioti: PROTOCOL, id, type, payload: body };
+      const timer = setTimeout(() => {
+        pending.delete(id);
+        reject(new MiotiError('unavailable', 'The platform did not answer in time.'));
+      }, TIMEOUT_MS);
+      pending.set(id, { resolve: resolve as (value: unknown) => void, reject, timer });
+      if (shellOrigin === null) queued.push({ id, message, transfer });
+      else post(message, transfer);
+    });
+
+  return build(send, 'bridge');
+}
+
+/** The SDK without a platform, over `storage`. */
+export function createMock(storage: Storage = window.localStorage): MiotiSdk {
+  const handle = mockHandler(storage);
+  return build((type, payload) => handle(type, payload), 'mock');
+}
+
+/** Mock mode when not framed, or with `?mioti-mock=1`. */
+export function createMioti(win: Window = window): MiotiSdk {
+  const forced = new URLSearchParams(win.location.search).get('mioti-mock') === '1';
+  return win.parent === win || forced ? createMock(win.localStorage) : createBridge(win);
+}
+
+let instance: MiotiSdk | null = null;
+
+/** The shared instance, created on first use. */
+export function getMioti(): MiotiSdk {
+  instance ??= createMioti();
+  return instance;
+}
+
+export const multiplayerInvite = (code?: string | null) => getMioti().multiplayerInvite(code);
+export const multiplayerConfig = () => getMioti().multiplayerConfig();
+export const ready: MiotiSdk['ready'] = () => getMioti().ready();
+export const player: MiotiSdk['player'] = () => getMioti().player();
+export const save: MiotiSdk['save'] = (slot, data, options) => getMioti().save(slot, data, options);
+export const load: MiotiSdk['load'] = (slot) => getMioti().load(slot);
+export const listSaves: MiotiSdk['listSaves'] = () => getMioti().listSaves();
+export const deleteSave: MiotiSdk['deleteSave'] = (slot) => getMioti().deleteSave(slot);
+export const submitScore: MiotiSdk['submitScore'] = (board, score) => getMioti().submitScore(board, score);
+export const getLeaderboard: MiotiSdk['getLeaderboard'] = (board, options) => getMioti().getLeaderboard(board, options);
+
+export { callJson } from './glue';

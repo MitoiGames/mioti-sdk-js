@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mioti:protocol:v1:http",
+  "title": "MIOTI protocol 1: public HTTP APIs",
+  "description": "HTTP routes that need no MIOTI session. Responses are JSON. Errors use `errorBody` with the HTTP status that matches the code.",
+  "$defs": {
+    "publicLeaderboard": {
+      "description": "GET {playOrigin}/public/v1/leaderboards/{game}/{board}?limit= : the top of a published game's board, highest first. Cached for 60 seconds. `400 invalid` for a bad game, board or limit; `404 not_found` when the game isn't published.",
+      "type": "object",
+      "properties": {
+        "method": { "const": "GET" },
+        "path": {
+          "type": "object",
+          "required": ["game", "board"],
+          "properties": {
+            "game": { "$ref": "urn:mioti:protocol:v1:defs#/$defs/gameId" },
+            "board": { "$ref": "urn:mioti:protocol:v1:defs#/$defs/board" }
+          }
+        },
+        "query": {
+          "type": "object",
+          "properties": { "limit": { "description": "Default 10.", "$ref": "urn:mioti:protocol:v1:defs#/$defs/leaderboardLimit" } }
+        },
+        "response": { "$ref": "#/$defs/publicLeaderboardResponse" }
+      }
+    },
+    "publicLeaderboardResponse": {
+      "type": "object",
+      "required": ["entries"],
+      "properties": {
+        "entries": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "required": ["rank", "display_name", "score", "achieved_at"],
+            "properties": {
+              "rank": { "description": "Equal scores share a rank.", "type": "integer", "minimum": 1 },
+              "display_name": { "$ref": "urn:mioti:protocol:v1:defs#/$defs/displayName" },
+              "score": { "$ref": "urn:mioti:protocol:v1:defs#/$defs/score" },
+              "achieved_at": { "$ref": "urn:mioti:protocol:v1:defs#/$defs/timestamp" }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "errorBody": {
+      "type": "object",
+      "required": ["error", "message", "request_id"],
+      "properties": {
+        "error": { "$ref": "urn:mioti:protocol:v1:defs#/$defs/httpErrorCode" },
+        "field": { "description": "With `invalid`: the field at fault.", "type": "string" },
+        "message": { "description": "For people. Don't parse it.", "type": "string" },
+        "request_id": { "description": "Quote it when reporting a problem.", "type": "string" },
+        "current_version": { "type": "integer", "minimum": 0 },
+        "retry_after": { "description": "With `rate_limited`: seconds to wait.", "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}
