@@ -26,7 +26,8 @@ jobs:
         env:
           TAG: ${{ github.ref_name }}
         run: |
-          git fetch --force origin "refs/tags/${TAG}:refs/tags/${TAG}" main
+          # fetch-depth 0 already fetched main and the annotated tag, and the token isn't kept.
+          test "$(git cat-file -t "${TAG}")" = tag || { echo "${TAG} isn't an annotated tag"; exit 1; }
           # Trust only the signers listed on main, not in the tagged commit.
           git show origin/main:.github/allowed_signers > "${RUNNER_TEMP}/allowed_signers"
           git config gpg.ssh.allowedSignersFile "${RUNNER_TEMP}/allowed_signers"
