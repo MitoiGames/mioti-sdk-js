@@ -35,6 +35,10 @@ const calls: [string, (sdk: MiotiSdk) => Promise<unknown>][] = [
   ['multiplayer.invite', (s) => s.multiplayerInvite(null)],
   ['multiplayer.invite', (s) => s.multiplayerInvite('ABCDEFG')],
   ['multiplayer.config', (s) => s.multiplayerConfig()],
+  ['multiplayer.share', (s) => s.multiplayerShare()],
+  ['multiplayer.inviteLink', (s) => s.multiplayerInviteLink()],
+  ['input.mode', (s) => s.setInputMode('gamepad')],
+  ['input.mode', (s) => s.setInputMode('touch')],
   ['ready', (s) => s.ready()],
   ['player', (s) => s.player()],
   ['save', (s) => s.save(0, 'progress')],
@@ -103,8 +107,12 @@ describe('results the SDK accepts', () => {
       const pending = invoke[type]!(sdk);
       reply(entry.value);
       const value = await pending;
-      // `delete` resolves to nothing; everything else is passed through.
-      expect(value).toEqual(type === 'delete' ? undefined : entry.value);
+      // Requests that only acknowledge resolve to nothing; the invite link resolves to the URL;
+      // everything else is passed through.
+      const nothing = ['delete', 'multiplayer.share', 'input.mode'];
+      const expected = nothing.includes(type) ? undefined
+        : type === 'multiplayer.inviteLink' ? (entry.value as { url: string | null }).url : entry.value;
+      expect(value).toEqual(expected);
     });
   }
 });
@@ -118,6 +126,10 @@ describe('mock mode', () => {
   it('returns valid results for every supported request', async () => {
     const sdk = fresh();
     protocol.assertValid(B + 'result.ready', await sdk.ready());
+    await expect(sdk.setInputMode('touch')).resolves.toBeUndefined();
+    await expect(sdk.multiplayerShare()).resolves.toBeUndefined();
+    await expect(sdk.multiplayerInviteLink()).resolves.toBeNull();
+    await expect(sdk.setInputMode('mouse' as never)).rejects.toMatchObject({ code: 'invalid' });
     protocol.assertValid(B + 'result.player', await sdk.player());
     protocol.assertValid(B + 'result.save', await sdk.save(0, 'hello'));
     protocol.assertValid(B + 'result.save', await sdk.save(1, new ArrayBuffer(4)));

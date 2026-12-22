@@ -9,6 +9,7 @@ import { MiotiError } from './errors';
 import { mockHandler } from './mock';
 import {
   ERROR_CODES,
+  INPUT_MODES,
   MAX_BYTES_PER_GAME,
   PROTOCOL,
   isBoard,
@@ -16,6 +17,8 @@ import {
   isScore,
   isSlot,
   type ErrorCode,
+  type InputHint,
+  type InputMode,
   type LeaderboardEntry,
   type PlayerInfo,
   type Requests,
@@ -25,9 +28,9 @@ import {
 } from './protocol';
 
 export { MiotiError } from './errors';
-export type { ErrorCode, LeaderboardEntry, PlayerInfo, SaveData, SaveMeta } from './protocol';
+export type { ErrorCode, InputHint, InputMode, LeaderboardEntry, PlayerInfo, SaveData, SaveMeta } from './protocol';
 
-export const SDK_VERSION = '0.2.0';
+export const SDK_VERSION = '0.3.0';
 export const PROTOCOL_VERSION = PROTOCOL;
 /** Calls fail with `unavailable` after this long, including time waiting for the shell. */
 export const TIMEOUT_MS = 10_000;
@@ -35,8 +38,14 @@ export const TIMEOUT_MS = 10_000;
 export interface MiotiSdk {
   multiplayerInvite(code?: string | null): Promise<{ code: string | null }>;
   multiplayerConfig(): Promise<Requests['multiplayer.config']['result']>;
-  /** Resolves once the platform is connected. */
-  ready(): Promise<{ protocol: 1; signedIn: boolean; player: PlayerInfo | null }>;
+  /** Opens the shell's Invite panel for the room this game hosts, leaving fullscreen first. */
+  multiplayerShare(): Promise<void>;
+  /** The invite link of the room this game hosts, or `null`. */
+  multiplayerInviteLink(): Promise<string | null>;
+  /** Tells the platform what the player is using right now. At most four a second. */
+  setInputMode(mode: InputMode): Promise<void>;
+  /** Resolves once the platform is connected. `input` is the shell's hint about the device. */
+  ready(): Promise<{ protocol: 1; signedIn: boolean; player: PlayerInfo | null; input?: InputHint }>;
   /** The signed-in Player, or `null` for a guest. */
   player(): Promise<PlayerInfo | null>;
   save(slot: number, data: SaveData, options?: { expectedVersion?: number }): Promise<SaveMeta>;
@@ -71,6 +80,15 @@ function build(send: Send, mode: 'bridge' | 'mock'): MiotiSdk {
     mode,
     multiplayerInvite: code => send('multiplayer.invite', code === undefined ? {} : { code }),
     multiplayerConfig: () => send('multiplayer.config', { version: 1 }),
+    multiplayerShare: async () => void (await send('multiplayer.share', {})),
+    multiplayerInviteLink: async () => (await send('multiplayer.inviteLink', {})).url,
+    setInputMode: (mode) =>
+      guard(
+        () => {
+          if (!INPUT_MODES.includes(mode)) throw invalid('mode must be "kbm", "gamepad" or "touch"');
+        },
+        async () => void (await send('input.mode', { mode })),
+      ),
     ready: () => send('ready', {}),
     player: () => send('player', {}),
     save: (s, data, options = {}) =>
@@ -214,6 +232,9 @@ export function getMioti(): MiotiSdk {
 
 export const multiplayerInvite = (code?: string | null) => getMioti().multiplayerInvite(code);
 export const multiplayerConfig = () => getMioti().multiplayerConfig();
+export const multiplayerShare = () => getMioti().multiplayerShare();
+export const multiplayerInviteLink = () => getMioti().multiplayerInviteLink();
+export const setInputMode: MiotiSdk['setInputMode'] = (mode) => getMioti().setInputMode(mode);
 export const ready: MiotiSdk['ready'] = () => getMioti().ready();
 export const player: MiotiSdk['player'] = () => getMioti().player();
 export const save: MiotiSdk['save'] = (slot, data, options) => getMioti().save(slot, data, options);

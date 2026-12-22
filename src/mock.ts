@@ -27,6 +27,14 @@ function sizeOf(data: SaveData): number {
   return typeof data === 'string' ? new TextEncoder().encode(data).length : data.byteLength;
 }
 
+/** The same hint the Play Shell gives, read from this page. */
+function inputHint() {
+  const coarse = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+  const pads = typeof navigator !== 'undefined' && navigator.getGamepads ? navigator.getGamepads().filter(Boolean).length : 0;
+  const touch = typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0;
+  return { touch, pointer: coarse ? ('coarse' as const) : ('fine' as const), gamepads: Math.min(pads, 16) };
+}
+
 /**
  * The platform without the platform: saves in `localStorage` under `mioti-mock:` and a local
  * leaderboard, so a game can be tested by opening it directly.
@@ -47,7 +55,12 @@ export function mockHandler(storage: Storage) {
     const p = payload as Record<string, unknown>;
     switch (type) {
       case 'ready':
-        return { protocol: 1, signedIn: true, player: { displayName: 'Mock Player' } } as Requests[T]['result'];
+        return { protocol: 1, signedIn: true, player: { displayName: 'Mock Player' }, input: inputHint() } as Requests[T]['result'];
+      case 'input.mode':
+      case 'multiplayer.share':
+        return null as Requests[T]['result'];
+      case 'multiplayer.inviteLink':
+        return { url: null } as Requests[T]['result'];
       case 'player':
         return { displayName: 'Mock Player' } as Requests[T]['result'];
       case 'save': {

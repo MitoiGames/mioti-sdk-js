@@ -28,7 +28,7 @@ async function harness(t, options={}) {
   });
   const {createRoom,joinRoom} = await import(pathToFileURL(module));
   const glue = options.glue ? await import(pathToFileURL(glueFile)) : undefined;
-  const sockets = [], channels = [], fast = [], events = [], delivered = [], connections = [];
+  const sockets = [], channels = [], fast = [], events = [], delivered = [], connections = [], rosters = [];
   const originalSocket = globalThis.WebSocket;
   t.after(() => {
     globalThis.WebSocket = originalSocket;
@@ -63,7 +63,7 @@ async function harness(t, options={}) {
   t.mock.timers.enable({apis:['Date','setTimeout','setInterval'],now:1770000000000});
   let open=options.guest ? opts=>joinRoom('ABCDEFG',opts) : createRoom;
   if (glue) open=()=>glue.open(options.guest?'join':'create','ABCDEFG',JSON.stringify(options.roomOptions??{}));
-  const opening = open({...options,onStatus:s=>events.push(s), onMessage:(from,m,info)=>delivered.push(options.withInfo?{from,m,channel:info?.channel}:m)});
+  const opening = open({...options,onStatus:s=>events.push(s), onRoster:r=>rosters.push(r), onMessage:(from,m,info)=>delivered.push(options.withInfo?{from,m,channel:info?.channel}:m)});
   await Promise.resolve();
   // A refused signaling URL rejects before any socket opens.
   if (!sockets.length) { await opening; throw new Error('No socket opened.'); }
@@ -75,10 +75,10 @@ async function harness(t, options={}) {
   if (glue) {
     const {value} = JSON.parse(room);
     t.after(()=>glue.close(value.handle));
-    return {ws,glue,opened:value,handle:value.handle,sockets,channels,fast,connections};
+    return {ws,glue,opened:value,handle:value.handle,sockets,channels,fast,connections,rosters};
   }
   t.after(()=>room.close());
-  return {ws,room,sockets,channels,fast,events,delivered,connections};
+  return {ws,room,sockets,channels,fast,events,delivered,connections,rosters};
 }
 
 test('SDK encodes once, resumes with a fresh ticket and stops on invalid resume', async t => {
@@ -333,4 +333,29 @@ test('engine glue: failures come back as codes, and guests cannot lock', async t
   glue.lock(handle,true);
   assert.equal(ws.sent.length,before);
   assert.deepEqual(JSON.parse(await glue.open('other','','{}')),{ok:false,code:'invalid',message:'invalid'});
+});
+
+test('the roster comes from the room service, checked, and copies out', async t => {
+  const {ws,room,rosters}=await harness(t);
+  assert.deepEqual(room.roster,[]);
+  await ws.receive({type:'roster',seats:[{id:'host',name:'Ana'},{id:'g1',name:'Ben',owner:'x'}]});
+  assert.deepEqual(room.roster,[{id:'host',name:'Ana'},{id:'g1',name:'Ben'}]);
+  assert.deepEqual(rosters,[[{id:'host',name:'Ana'},{id:'g1',name:'Ben'}]]);
+  room.roster[0].name='Mallory';
+  assert.equal(room.roster[0].name,'Ana');
+  for(const seats of [undefined,'x',[{id:'host'}],[{id:'',name:'a'}],[{id:'host',name:'n'.repeat(65)}],
+    Array.from({length:7},(_,i)=>({id:'g'+i,name:'n'}))]){
+    await ws.receive({type:'roster',seats});
+  }
+  assert.equal(rosters.length,1);
+  assert.equal(room.roster.length,2);
+});
+
+test('engine glue: the roster arrives as an event and with every poll', async t => {
+  const {ws,glue,handle}=await harness(t,{glue:true});
+  await ws.receive({type:'roster',seats:[{id:'host',name:'Ana'}]});
+  const {events,roster}=JSON.parse(glue.poll(handle));
+  assert.deepEqual(events.at(-1),{t:'roster',seats:[{id:'host',name:'Ana'}]});
+  assert.deepEqual(roster,[{id:'host',name:'Ana'}]);
+  assert.deepEqual(JSON.parse(glue.poll(handle)).roster,[{id:'host',name:'Ana'}]);
 });
