@@ -3,6 +3,10 @@
 This project follows [semantic versioning](https://semver.org). The protocol schema has its own
 changelog in [`schema/v1/CHANGELOG.md`](schema/v1/CHANGELOG.md).
 
+## 0.3.1
+
+- First public release. Release assets now carry GitHub build provenance attestations; check one with `gh attestation verify <file> -R MitoiGames/mioti-sdk-js`. No code changes.
+
 ## 0.3.0
 
 - Rooms: `room.roster`, who is in the room as `[{id, name}]`, and the `onRoster` option, from the
