@@ -3,6 +3,24 @@
 This project follows [semantic versioning](https://semver.org). The protocol schema has its own
 changelog in [`schema/v1/CHANGELOG.md`](schema/v1/CHANGELOG.md).
 
+## 0.4.0
+
+- Stats and declared leaderboards. `reportStats(stats)` reports what happened in a match and
+  resolves to `{ stats }`, every stat the player has a value for (`{ value, current? }`).
+  `getStats()` reads them. `reportRoomResult(results)` sends a room host's results per seat
+  (`stats.reportRoom`) and fails with `not_supported` until the platform supports it. All three are
+  in `callJson` too.
+- `mioti.json`, the game file that declares stats and boards, is described by
+  `schema/v1/game.schema.json`, and its type is exported as `GameDeclaration`.
+- Mock mode keeps stats in `localStorage`, applies each aggregate, moves declared boards (lowest
+  first for `min` stats), and refuses `submitScore` to a declared board. It reads `mioti.json` next to
+  the page once, or takes it as `createMock({ game })`. Undeclared stats are accepted with a console
+  warning, once per stat, that shows a declaration to paste.
+- Error code `not_supported` reaches the game as it is. Earlier versions turned unknown codes into
+  `unavailable`.
+- Protocol schema revision 1.3.0, which adds all of the above and the public route
+  `GET /public/v1/leaderboards/{game}`.
+
 ## 0.3.1
 
 - First public release. Release assets now carry GitHub build provenance attestations; check one with `gh attestation verify <file> -R MitoiGames/mioti-sdk-js`. No code changes.

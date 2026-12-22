@@ -56,6 +56,30 @@ export function createProtocol({ Ajv2020, addFormats }) {
     schemaType: 'number',
     validate: (max, data) => utf8Length(JSON.stringify(data)) <= max,
   });
+  // mioti.json's rules across fields, which JSON Schema can't state. The file size is checked on the
+  // file's bytes, before parsing, so here it is only an annotation.
+  ajv.addKeyword({ keyword: 'x-mioti-maxFileBytes', schemaType: 'number' });
+  ajv.addKeyword({
+    keyword: 'x-mioti-boardStatsDeclared',
+    schemaType: 'boolean',
+    validate: (_flag, data) => {
+      const stats = data?.stats;
+      const boards = data?.boards;
+      if (stats === null || typeof stats !== 'object' || !Array.isArray(boards)) return true;
+      return boards.every((b) => b === null || typeof b !== 'object' || typeof b.stat !== 'string' || Object.hasOwn(stats, b.stat));
+    },
+  });
+  ajv.addKeyword({
+    keyword: 'x-mioti-uniqueKeys',
+    schemaType: 'array',
+    validate: (keys, data) => {
+      if (!Array.isArray(data)) return true;
+      return keys.every((key) => {
+        const seen = data.filter((item) => item !== null && typeof item === 'object' && key in item).map((item) => item[key]);
+        return new Set(seen).size === seen.length;
+      });
+    },
+  });
   for (const schema of SCHEMAS) ajv.addSchema(schema);
 
   const compiled = new Map();
@@ -95,6 +119,7 @@ export function createProtocol({ Ajv2020, addFormats }) {
 /**
  * A corpus file's entries, with placeholders turned into values. Each entry is
  * `{ name, ref, value | raw, expect, ...context }`; `expect` is `valid`, `ignored` or an error code.
+ * `game` entries are `mioti.json` files; `rule` names the only `x-mioti-` rule that refuses one.
  */
 export function corpus(name) {
   return read(`corpus/${name}.json`).map((entry) => ({ ...entry, value: materialize(entry.value) }));

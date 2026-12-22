@@ -1,17 +1,19 @@
 /**
- * mioti-sdk: cloud saves, scores and leaderboards for games on MIOTI Games.
+ * mioti-sdk: cloud saves, scores, stats and leaderboards for games on MIOTI Games.
  *
  * Inside the Play_Shell the SDK talks to the shell over `postMessage`. Opened directly (not in a
  * frame), or with `?mioti-mock=1`, it runs in mock mode with local saves and a local leaderboard.
  */
 
 import { MiotiError } from './errors';
-import { mockHandler } from './mock';
+import { mockHandler, type MockOptions } from './mock';
 import {
   ERROR_CODES,
   INPUT_MODES,
   MAX_BYTES_PER_GAME,
+  MAX_ROOM_RESULTS,
   PROTOCOL,
+  statReportProblem,
   isBoard,
   isRecord,
   isScore,
@@ -23,14 +25,32 @@ import {
   type PlayerInfo,
   type Requests,
   type RequestType,
+  type RoomResult,
   type SaveData,
   type SaveMeta,
+  type StatReport,
+  type StatsResult,
 } from './protocol';
 
 export { MiotiError } from './errors';
-export type { ErrorCode, InputHint, InputMode, LeaderboardEntry, PlayerInfo, SaveData, SaveMeta } from './protocol';
+export type {
+  ErrorCode,
+  GameDeclaration,
+  InputHint,
+  InputMode,
+  LeaderboardEntry,
+  PlayerInfo,
+  RoomResult,
+  SaveData,
+  SaveMeta,
+  StatAggregate,
+  StatReport,
+  StatsResult,
+  StatValue,
+} from './protocol';
+export type { MockOptions } from './mock';
 
-export const SDK_VERSION = '0.3.1';
+export const SDK_VERSION = '0.4.0';
 export const PROTOCOL_VERSION = PROTOCOL;
 /** Calls fail with `unavailable` after this long, including time waiting for the shell. */
 export const TIMEOUT_MS = 10_000;
@@ -54,7 +74,18 @@ export interface MiotiSdk {
   deleteSave(slot: number): Promise<void>;
   /** Higher is better. Only a new personal best is kept. */
   submitScore(board: string, score: number): Promise<{ bestScore: number; isNewBest: boolean }>;
+  /** Best first: lowest first on a board fed by a `min` stat. */
   getLeaderboard(board: string, options?: { limit?: number }): Promise<LeaderboardEntry[]>;
+  /**
+   * Reports what happened in one match: 1 to 16 stats from `mioti.json`, each an integer (a boolean
+   * for `streak` stats). The platform adds them up and moves the boards they feed. Resolves to every
+   * stat the player has a value for. Signed-in players only, and not once the session opened a room.
+   */
+  reportStats(stats: StatReport): Promise<StatsResult>;
+  /** The player's own stats. */
+  getStats(): Promise<StatsResult>;
+  /** A room host's stats for each seat when a match ends. Fails with `not_supported` for now. */
+  reportRoomResult(results: RoomResult[]): Promise<unknown>;
   /** `bridge` inside the Play_Shell, `mock` otherwise. */
   readonly mode: 'bridge' | 'mock';
 }
@@ -128,6 +159,27 @@ function build(send: Send, mode: 'bridge' | 'mock'): MiotiSdk {
         () => send('leaderboard', { board: b, limit }),
       );
     },
+    reportStats: (stats) =>
+      guard(
+        () => {
+          const problem = statReportProblem(stats);
+          if (problem) throw invalid(problem);
+        },
+        () => send('stats.report', { stats: { ...stats } }),
+      ),
+    getStats: () => send('stats.get', {}),
+    reportRoomResult: (results) =>
+      guard(
+        () => {
+          if (!Array.isArray(results) || results.length < 1 || results.length > MAX_ROOM_RESULTS) throw invalid('results must be an array of 1 to 16 results');
+          for (const r of results) {
+            if (!isRecord(r) || typeof r.seat !== 'string' || r.seat.length < 1 || r.seat.length > 12) throw invalid('each result needs a seat ID');
+            const problem = statReportProblem(r.stats);
+            if (problem) throw invalid(problem);
+          }
+        },
+        () => send('stats.reportRoom', { results: results.map((r) => ({ seat: r.seat, stats: { ...r.stats } })) }),
+      ),
   };
 }
 
@@ -210,9 +262,16 @@ export function createBridge(win: Window = window): MiotiSdk {
   return build(send, 'bridge');
 }
 
-/** The SDK without a platform, over `storage`. */
-export function createMock(storage: Storage = window.localStorage): MiotiSdk {
-  const handle = mockHandler(storage);
+/**
+ * The SDK without a platform, over `storage`. `options.game` is the game's `mioti.json`; without it
+ * the mock fetches `mioti.json` next to the page. Also `createMock(options)`.
+ */
+export function createMock(storage?: Storage | MockOptions, options: MockOptions = {}): MiotiSdk {
+  if (storage !== undefined && typeof (storage as Storage).getItem !== 'function') {
+    options = storage as MockOptions;
+    storage = undefined;
+  }
+  const handle = mockHandler((storage as Storage | undefined) ?? window.localStorage, options);
   return build((type, payload) => handle(type, payload), 'mock');
 }
 
@@ -243,5 +302,8 @@ export const listSaves: MiotiSdk['listSaves'] = () => getMioti().listSaves();
 export const deleteSave: MiotiSdk['deleteSave'] = (slot) => getMioti().deleteSave(slot);
 export const submitScore: MiotiSdk['submitScore'] = (board, score) => getMioti().submitScore(board, score);
 export const getLeaderboard: MiotiSdk['getLeaderboard'] = (board, options) => getMioti().getLeaderboard(board, options);
+export const reportStats: MiotiSdk['reportStats'] = (stats) => getMioti().reportStats(stats);
+export const getStats: MiotiSdk['getStats'] = () => getMioti().getStats();
+export const reportRoomResult: MiotiSdk['reportRoomResult'] = (results) => getMioti().reportRoomResult(results);
 
 export { callJson } from './glue';

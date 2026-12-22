@@ -15,7 +15,8 @@ export type ErrorCode =
   | 'too_large'
   | 'invalid'
   | 'unavailable'
-  | 'version_conflict';
+  | 'version_conflict'
+  | 'not_supported';
 
 export const ERROR_CODES: readonly ErrorCode[] = [
   'unauthenticated',
@@ -25,6 +26,7 @@ export const ERROR_CODES: readonly ErrorCode[] = [
   'invalid',
   'unavailable',
   'version_conflict',
+  'not_supported',
 ];
 
 export interface SaveMeta {
@@ -58,6 +60,37 @@ export interface InputHint {
   gamepads: number;
 }
 
+/** How reports of a stat add up. */
+export type StatAggregate = 'sum' | 'max' | 'min' | 'last' | 'streak';
+export const STAT_AGGREGATES: readonly StatAggregate[] = ['sum', 'max', 'min', 'last', 'streak'];
+
+/** What happened in one match, by stat ID: an integer, or a boolean for `streak` stats. */
+export type StatReport = Record<string, number | boolean>;
+
+/** A player's stored value of one stat. `current` is the current run, on `streak` stats only. */
+export interface StatValue {
+  value: number;
+  current?: number;
+}
+
+/** Every stat the player has a value for, by stat ID. */
+export interface StatsResult {
+  stats: Record<string, StatValue>;
+}
+
+/** One seat's stats in a room's match. `seat` is the room's seat ID: `host` or a guest's. */
+export interface RoomResult {
+  seat: string;
+  stats: StatReport;
+}
+
+/** `mioti.json`, the game file at the root of a build. */
+export interface GameDeclaration {
+  mioti: 1;
+  stats: Record<string, { aggregate: StatAggregate; maximum?: number }>;
+  boards?: { id: string; stat: string; title: string; format?: 'number' | 'duration' }[];
+}
+
 /** Payload and result of each request type. */
 export interface Requests {
   'multiplayer.invite': {
@@ -82,6 +115,10 @@ export interface Requests {
   delete: { payload: { slot: number }; result: null };
   score: { payload: { board: string; score: number }; result: { bestScore: number; isNewBest: boolean } };
   leaderboard: { payload: { board: string; limit: number }; result: LeaderboardEntry[] };
+  'stats.report': { payload: { stats: StatReport }; result: StatsResult };
+  'stats.get': { payload: Record<string, never>; result: StatsResult };
+  /** Always fails with `not_supported` for now: the result has no shape yet. */
+  'stats.reportRoom': { payload: { results: RoomResult[] }; result: unknown };
 }
 
 export type RequestType = keyof Requests;
@@ -99,6 +136,9 @@ export const REQUEST_TYPES: readonly RequestType[] = [
   'delete',
   'score',
   'leaderboard',
+  'stats.report',
+  'stats.get',
+  'stats.reportRoom',
 ];
 
 export interface RequestMessage<T extends RequestType = RequestType> {
@@ -117,6 +157,9 @@ export const MAX_INLINE_BYTES = 65_536;
 export const MAX_BYTES_PER_GAME = 5_242_880;
 export const MAX_SCORE = Number.MAX_SAFE_INTEGER;
 export const BOARD_PATTERN = /^[a-z0-9-]{1,32}$/;
+export const STAT_PATTERN = /^[a-z0-9-]{1,32}$/;
+export const MAX_STATS_PER_REPORT = 16;
+export const MAX_ROOM_RESULTS = 16;
 
 export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -132,4 +175,16 @@ export function isScore(value: unknown): value is number {
 
 export function isBoard(value: unknown): value is string {
   return typeof value === 'string' && BOARD_PATTERN.test(value);
+}
+
+/** A stat report the schema accepts: 1 to 16 stat IDs, each an integer from 0 to 2^53 - 1 or a boolean. */
+export function statReportProblem(value: unknown): string | null {
+  if (!isRecord(value)) return 'stats must be an object of stat IDs';
+  const entries = Object.entries(value);
+  if (entries.length < 1 || entries.length > MAX_STATS_PER_REPORT) return 'stats must have 1 to 16 entries';
+  for (const [id, v] of entries) {
+    if (!STAT_PATTERN.test(id)) return `stat ID "${id}" must match ^[a-z0-9-]{1,32}$`;
+    if (typeof v !== 'boolean' && !isScore(v)) return `${id} must be a whole number from 0 to 2^53 - 1, or a boolean`;
+  }
+  return null;
 }

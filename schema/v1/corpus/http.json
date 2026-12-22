@@ -510,5 +510,1379 @@
    "query": {}
   },
   "expect": "invalid"
+ },
+ {
+  "name": "boards",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "rounds-won",
+     "title": "Rounds won",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "boards of a game with four",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "rounds-won",
+     "title": "Rounds won",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "win-streak",
+     "title": "Best win streak",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 9,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 2,
+       "display_name": "Jake",
+       "score": 4,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "kills",
+     "title": "Kills",
+     "format": "number",
+     "order": "higher",
+     "entries": []
+    },
+    {
+     "id": "fastest-exfil",
+     "title": "Fastest exfil",
+     "format": "duration",
+     "order": "lower",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Bo",
+       "score": 81250,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 2,
+       "display_name": "Jake",
+       "score": 95000,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "boards none declared and no main entries",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": []
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "boards legacy main",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "main",
+     "title": "Top scores",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "boards eight",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "b0",
+     "title": "Board 0",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "b1",
+     "title": "Board 1",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "title": "Board 2",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "b3",
+     "title": "Board 3",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "b4",
+     "title": "Board 4",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "b5",
+     "title": "Board 5",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "b6",
+     "title": "Board 6",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "b7",
+     "title": "Board 7",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "boards nine",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "b0",
+     "title": "Board 0",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "b1",
+     "title": "Board 1",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "title": "Board 2",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "b3",
+     "title": "Board 3",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "b4",
+     "title": "Board 4",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "b5",
+     "title": "Board 5",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "b6",
+     "title": "Board 6",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "b7",
+     "title": "Board 7",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "b8",
+     "title": "Board 8",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "boards 50 entries",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "kills",
+     "title": "Kills",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "boards 51 entries",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "kills",
+     "title": "Kills",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "boards title of 40 characters",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "kills",
+     "title": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "boards title of 41 characters",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "kills",
+     "title": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "boards empty title",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "kills",
+     "title": "",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "boards title with a newline",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "kills",
+     "title": "Kills\ntotal",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "boards order asc",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "kills",
+     "title": "Kills",
+     "format": "number",
+     "order": "asc",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "boards format time",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "kills",
+     "title": "Kills",
+     "format": "time",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "boards without order",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "kills",
+     "title": "Kills",
+     "format": "number",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "boards without format",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "kills",
+     "title": "Kills",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "boards without title",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "kills",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "boards without entries",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "kills",
+     "title": "Kills",
+     "format": "number",
+     "order": "higher"
+    }
+   ]
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "boards bad board ID",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "Kills",
+     "title": "Kills",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "boards entry with a user ID",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "kills",
+     "title": "Kills",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z",
+       "user_id": "usr_1"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "boards without boards",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "entries": []
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "boards request",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboards",
+  "value": {
+   "method": "GET",
+   "path": {
+    "game": "gam_01MA6000000000000000000001"
+   },
+   "query": {
+    "limit": 10
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "boards request without limit",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboards",
+  "value": {
+   "method": "GET",
+   "path": {
+    "game": "gam_01MA6000000000000000000001"
+   },
+   "query": {}
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "boards request limit 50",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboards",
+  "value": {
+   "method": "GET",
+   "path": {
+    "game": "gam_01MA6000000000000000000001"
+   },
+   "query": {
+    "limit": 50
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "boards request limit 0",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboards",
+  "value": {
+   "method": "GET",
+   "path": {
+    "game": "gam_01MA6000000000000000000001"
+   },
+   "query": {
+    "limit": 0
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "boards request limit 51",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboards",
+  "value": {
+   "method": "GET",
+   "path": {
+    "game": "gam_01MA6000000000000000000001"
+   },
+   "query": {
+    "limit": 51
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "boards request lower-case game",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboards",
+  "value": {
+   "method": "GET",
+   "path": {
+    "game": "gam_01ma6000000000000000000001"
+   },
+   "query": {}
+  },
+  "expect": "invalid"
  }
 ]

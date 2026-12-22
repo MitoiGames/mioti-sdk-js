@@ -51,7 +51,14 @@ const calls: [string, (sdk: MiotiSdk) => Promise<unknown>][] = [
   ['score', (s) => s.submitScore('wins-2v2', Number.MAX_SAFE_INTEGER)],
   ['leaderboard', (s) => s.getLeaderboard('main')],
   ['leaderboard', (s) => s.getLeaderboard('main', { limit: 50 })],
+  ['stats.report', (s) => s.reportStats({ kills: 7, 'match-won': true })],
+  ['stats.report', (s) => s.reportStats({ 'fastest-exfil-ms': Number.MAX_SAFE_INTEGER, 'match-won': false })],
+  ['stats.get', (s) => s.getStats()],
+  ['stats.reportRoom', (s) => s.reportRoomResult([{ seat: 'host', stats: { kills: 3 } }, { seat: 'g7Qx2', stats: { 'match-won': false } }])],
 ];
+
+/** The EXFIL declaration from the design. */
+const EXFIL = corpus('game').find((e) => e.name === 'EXFIL')!.value as object;
 
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => vi.useRealTimers());
@@ -75,7 +82,7 @@ describe('requests the SDK sends', () => {
     const anything = fc.oneof(fc.integer({ min: -2, max: 8 }), fc.double(), fc.string({ maxLength: 40 }), fc.constant(undefined));
     // Awaited: fast-check 5's assert returns a promise, and an unawaited failure doesn't fail the test.
     await fc.assert(
-      fc.asyncProperty(anything, anything, anything, fc.string({ maxLength: 40 }), async (a, b, c, board) => {
+      fc.asyncProperty(anything, anything, anything, fc.string({ maxLength: 40 }), fc.dictionary(fc.string({ maxLength: 34 }), fc.oneof(anything, fc.boolean()), { maxKeys: 18 }), async (a, b, c, board, stats) => {
         const { sdk, sent } = connected();
         const before = sent().length;
         const attempts = [
@@ -84,6 +91,8 @@ describe('requests the SDK sends', () => {
           sdk.deleteSave(a as number),
           sdk.submitScore(board, a as number),
           sdk.getLeaderboard(board, { limit: b as number }),
+          sdk.reportStats(stats as Record<string, number | boolean>),
+          sdk.reportRoomResult([{ seat: board, stats: stats as Record<string, number | boolean> }]),
         ];
         // Calls the SDK refuses never reach the shell. Everything else must be valid.
         for (const p of attempts) p.catch((e: unknown) => expect(e).toBeInstanceOf(MiotiError));
@@ -140,6 +149,38 @@ describe('mock mode', () => {
     protocol.assertValid(B + 'result.score', await sdk.submitScore('main', 5));
     protocol.assertValid(B + 'result.leaderboard', await sdk.getLeaderboard('main'));
     await sdk.deleteSave(0);
+    protocol.assertValid(B + 'result.stats.get', await sdk.getStats());
+    protocol.assertValid(B + 'result.stats.report', await sdk.reportStats({ kills: 3, 'match-won': true }));
+    await expect(sdk.reportRoomResult([{ seat: 'host', stats: { kills: 1 } }])).rejects.toMatchObject({ code: 'not_supported' });
+  });
+
+  it('stays valid over any sequence of stat reports, with every declared board', async () => {
+    const value = fc.oneof(fc.integer({ min: 0, max: 50 }), fc.constant(Number.MAX_SAFE_INTEGER));
+    const report = fc.record(
+      { kills: value, exfils: value, 'rounds-won': value, 'match-won': fc.boolean(), 'fastest-exfil-ms': value },
+      { requiredKeys: [] },
+    ).filter((r) => Object.keys(r).length > 0);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await fc.assert(
+      fc.asyncProperty(fc.array(report, { maxLength: 12 }), async (reports) => {
+        localStorage.clear();
+        const sdk = createMock(localStorage, { game: EXFIL });
+        for (const r of reports) {
+          try {
+            protocol.assertValid(B + 'result.stats.report', await sdk.reportStats(r));
+          } catch (e) {
+            expect(e).toMatchObject({ code: 'invalid' }); // over a declared maximum
+          }
+        }
+        protocol.assertValid(B + 'result.stats.get', await sdk.getStats());
+        for (const board of ['rounds-won', 'win-streak', 'kills', 'fastest-exfil']) {
+          protocol.assertValid(B + 'result.leaderboard', await sdk.getLeaderboard(board, { limit: 50 }));
+        }
+      }),
+      { numRuns: 50 },
+    );
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
   });
 
   it('stays valid over any sequence of saves and scores', async () => {

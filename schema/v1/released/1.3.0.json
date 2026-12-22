@@ -1,0 +1,2742 @@
+[
+ {
+  "name": "ready",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "ready",
+   "payload": {}
+  }
+ },
+ {
+  "name": "id of 64 characters",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "type": "ready",
+   "payload": {}
+  }
+ },
+ {
+  "name": "empty id",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "",
+   "type": "ready",
+   "payload": {}
+  }
+ },
+ {
+  "name": "extra envelope field",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "ready",
+   "payload": {},
+   "extra": true
+  }
+ },
+ {
+  "name": "ready with extra fields",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "ready",
+   "payload": {
+    "x": 1
+   }
+  }
+ },
+ {
+  "name": "player with extra fields",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "player",
+   "payload": {
+    "x": 1
+   }
+  }
+ },
+ {
+  "name": "list with extra fields",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "list",
+   "payload": {
+    "x": 1
+   }
+  }
+ },
+ {
+  "name": "player",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "player",
+   "payload": {}
+  }
+ },
+ {
+  "name": "list",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "list",
+   "payload": {}
+  }
+ },
+ {
+  "name": "save text",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": "x"
+   }
+  }
+ },
+ {
+  "name": "save slot 4",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 4,
+    "data": "x"
+   }
+  }
+ },
+ {
+  "name": "save empty text",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": ""
+   }
+  }
+ },
+ {
+  "name": "save binary",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": {
+     "$binary": 3
+    }
+   }
+  }
+ },
+ {
+  "name": "save empty binary",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": {
+     "$binary": 0
+    }
+   }
+  }
+ },
+ {
+  "name": "save binary at the limit",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": {
+     "$binary": 5242880
+    }
+   }
+  }
+ },
+ {
+  "name": "save text at the limit",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": {
+     "$repeat": "a",
+     "count": 5242880
+    }
+   }
+  }
+ },
+ {
+  "name": "save expectedVersion 0",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": "x",
+    "expectedVersion": 0
+   }
+  }
+ },
+ {
+  "name": "save expectedVersion at the limit",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": "x",
+    "expectedVersion": 9007199254740991
+   }
+  }
+ },
+ {
+  "name": "save with an extra field",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "save",
+   "payload": {
+    "slot": 0,
+    "data": "x",
+    "extra": 1
+   }
+  }
+ },
+ {
+  "name": "load",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "load",
+   "payload": {
+    "slot": 0
+   }
+  }
+ },
+ {
+  "name": "load slot 4",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "load",
+   "payload": {
+    "slot": 4
+   }
+  }
+ },
+ {
+  "name": "delete",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "delete",
+   "payload": {
+    "slot": 0
+   }
+  }
+ },
+ {
+  "name": "delete slot 4",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "delete",
+   "payload": {
+    "slot": 4
+   }
+  }
+ },
+ {
+  "name": "score",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "score",
+   "payload": {
+    "board": "main",
+    "score": 10
+   }
+  }
+ },
+ {
+  "name": "score 0",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "score",
+   "payload": {
+    "board": "main",
+    "score": 0
+   }
+  }
+ },
+ {
+  "name": "score at the limit",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "score",
+   "payload": {
+    "board": "main",
+    "score": 9007199254740991
+   }
+  }
+ },
+ {
+  "name": "board of 32 characters",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "score",
+   "payload": {
+    "board": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "score": 10
+   }
+  }
+ },
+ {
+  "name": "board with digits and hyphens",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "score",
+   "payload": {
+    "board": "wins-2v2",
+    "score": 10
+   }
+  }
+ },
+ {
+  "name": "leaderboard",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "leaderboard",
+   "payload": {
+    "board": "main",
+    "limit": 10
+   }
+  }
+ },
+ {
+  "name": "leaderboard limit 1",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "leaderboard",
+   "payload": {
+    "board": "main",
+    "limit": 1
+   }
+  }
+ },
+ {
+  "name": "leaderboard limit 50",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "leaderboard",
+   "payload": {
+    "board": "main",
+    "limit": 50
+   }
+  }
+ },
+ {
+  "name": "multiplayer.config",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.config",
+   "payload": {
+    "version": 1
+   }
+  }
+ },
+ {
+  "name": "multiplayer.invite read",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.invite",
+   "payload": {}
+  }
+ },
+ {
+  "name": "multiplayer.invite hide",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.invite",
+   "payload": {
+    "code": null
+   }
+  }
+ },
+ {
+  "name": "multiplayer.invite show",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.invite",
+   "payload": {
+    "code": "ABCDEFG"
+   }
+  }
+ },
+ {
+  "name": "multiplayer.invite digits",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.invite",
+   "payload": {
+    "code": "2345678"
+   }
+  }
+ },
+ {
+  "name": "ready signed in",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.ready",
+  "value": {
+   "protocol": 1,
+   "signedIn": true,
+   "player": {
+    "displayName": "Ana"
+   }
+  }
+ },
+ {
+  "name": "ready guest",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.ready",
+  "value": {
+   "protocol": 1,
+   "signedIn": false,
+   "player": null
+  }
+ },
+ {
+  "name": "player",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.player",
+  "value": {
+   "displayName": "Ana"
+  }
+ },
+ {
+  "name": "player null",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.player",
+  "value": null
+ },
+ {
+  "name": "save meta",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.save",
+  "value": {
+   "slot": 0,
+   "version": 1,
+   "updatedAt": "2026-12-21T10:00:00.000Z",
+   "sizeBytes": 5
+  }
+ },
+ {
+  "name": "load empty",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.load",
+  "value": null
+ },
+ {
+  "name": "load text",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.load",
+  "value": {
+   "meta": {
+    "slot": 0,
+    "version": 1,
+    "updatedAt": "2026-12-21T10:00:00.000Z",
+    "sizeBytes": 5
+   },
+   "data": "hello"
+  }
+ },
+ {
+  "name": "load binary",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.load",
+  "value": {
+   "meta": {
+    "slot": 0,
+    "version": 1,
+    "updatedAt": "2026-12-21T10:00:00.000Z",
+    "sizeBytes": 5
+   },
+   "data": {
+    "$binary": 5
+   }
+  }
+ },
+ {
+  "name": "list empty",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.list",
+  "value": []
+ },
+ {
+  "name": "list five",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.list",
+  "value": [
+   {
+    "slot": 0,
+    "version": 1,
+    "updatedAt": "2026-12-21T10:00:00.000Z",
+    "sizeBytes": 5
+   },
+   {
+    "slot": 1,
+    "version": 1,
+    "updatedAt": "2026-12-21T10:00:00.000Z",
+    "sizeBytes": 5
+   },
+   {
+    "slot": 2,
+    "version": 1,
+    "updatedAt": "2026-12-21T10:00:00.000Z",
+    "sizeBytes": 5
+   },
+   {
+    "slot": 3,
+    "version": 1,
+    "updatedAt": "2026-12-21T10:00:00.000Z",
+    "sizeBytes": 5
+   },
+   {
+    "slot": 4,
+    "version": 1,
+    "updatedAt": "2026-12-21T10:00:00.000Z",
+    "sizeBytes": 5
+   }
+  ]
+ },
+ {
+  "name": "delete",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.delete",
+  "value": null
+ },
+ {
+  "name": "score result",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.score",
+  "value": {
+   "bestScore": 42,
+   "isNewBest": true
+  }
+ },
+ {
+  "name": "leaderboard empty",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.leaderboard",
+  "value": []
+ },
+ {
+  "name": "leaderboard entry",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.leaderboard",
+  "value": [
+   {
+    "rank": 1,
+    "displayName": "Mock Player",
+    "score": 42,
+    "achievedAt": "2026-12-21T10:00:00Z"
+   }
+  ]
+ },
+ {
+  "name": "invite result none",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.invite",
+  "value": {
+   "code": null
+  }
+ },
+ {
+  "name": "invite result code",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.invite",
+  "value": {
+   "code": "ABCDEFG"
+  }
+ },
+ {
+  "name": "share",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.share",
+   "payload": {}
+  }
+ },
+ {
+  "name": "invite link",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "multiplayer.inviteLink",
+   "payload": {}
+  }
+ },
+ {
+  "name": "input mode touch",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "input.mode",
+   "payload": {
+    "mode": "touch"
+   }
+  }
+ },
+ {
+  "name": "input mode gamepad",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "input.mode",
+   "payload": {
+    "mode": "gamepad"
+   }
+  }
+ },
+ {
+  "name": "input mode kbm",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "input.mode",
+   "payload": {
+    "mode": "kbm"
+   }
+  }
+ },
+ {
+  "name": "stats.report",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": {
+     "kills": 7,
+     "match-won": true
+    }
+   }
+  }
+ },
+ {
+  "name": "stats.report streak false",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": {
+     "match-won": false
+    }
+   }
+  }
+ },
+ {
+  "name": "stats.report 0",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": {
+     "kills": 0
+    }
+   }
+  }
+ },
+ {
+  "name": "stats.report at the limit",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": {
+     "kills": 9007199254740991
+    }
+   }
+  }
+ },
+ {
+  "name": "stats.report 16 stats",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": {
+     "s0": 1,
+     "s1": 1,
+     "s2": 1,
+     "s3": 1,
+     "s4": 1,
+     "s5": 1,
+     "s6": 1,
+     "s7": 1,
+     "s8": 1,
+     "s9": 1,
+     "s10": 1,
+     "s11": 1,
+     "s12": 1,
+     "s13": 1,
+     "s14": 1,
+     "s15": 1
+    }
+   }
+  }
+ },
+ {
+  "name": "stats.report stat ID of 32 characters",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.report",
+   "payload": {
+    "stats": {
+     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": 1
+    }
+   }
+  }
+ },
+ {
+  "name": "stats.get",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.get",
+   "payload": {}
+  }
+ },
+ {
+  "name": "stats.reportRoom",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.reportRoom",
+   "payload": {
+    "results": [
+     {
+      "seat": "host",
+      "stats": {
+       "kills": 3,
+       "match-won": true
+      }
+     },
+     {
+      "seat": "g7Qx2",
+      "stats": {
+       "kills": 1,
+       "match-won": false
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "stats.reportRoom seat ID of 12 characters",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.reportRoom",
+   "payload": {
+    "results": [
+     {
+      "seat": "aaaaaaaaaaaa",
+      "stats": {
+       "kills": 1
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "stats.reportRoom 16 results",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/request",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "type": "stats.reportRoom",
+   "payload": {
+    "results": [
+     {
+      "seat": "g0",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g1",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g2",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g3",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g4",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g5",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g6",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g7",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g8",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g9",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g10",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g11",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g12",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g13",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g14",
+      "stats": {
+       "kills": 1
+      }
+     },
+     {
+      "seat": "g15",
+      "stats": {
+       "kills": 1
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "share result",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.share",
+  "value": null
+ },
+ {
+  "name": "invite link result",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.inviteLink",
+  "value": {
+   "url": "https://play.miotigames.dev/play/gam_01MA6000000000000000000001#room=ABCDEFG"
+  }
+ },
+ {
+  "name": "invite link result outside a room",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.inviteLink",
+  "value": {
+   "url": null
+  }
+ },
+ {
+  "name": "input mode result",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.input.mode",
+  "value": null
+ },
+ {
+  "name": "ready with an input hint",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.ready",
+  "value": {
+   "protocol": 1,
+   "signedIn": true,
+   "player": {
+    "displayName": "A"
+   },
+   "input": {
+    "touch": true,
+    "pointer": "coarse",
+    "gamepads": 0
+   }
+  }
+ },
+ {
+  "name": "config result",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.config",
+  "value": {
+   "signalingUrl": "wss://rooms.example/v1",
+   "ticket": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "iceServers": [
+    {
+     "urls": "stun:stun.example:443"
+    },
+    {
+     "urls": [
+      "turns:turn.example:443"
+     ],
+     "username": "u",
+     "credential": "c"
+    }
+   ]
+  }
+ },
+ {
+  "name": "config result loopback ws url",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.config",
+  "value": {
+   "signalingUrl": "ws://127.0.0.1:8123/rooms",
+   "ticket": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "iceServers": []
+  }
+ },
+ {
+  "name": "config result localhost ws url",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.config",
+  "value": {
+   "signalingUrl": "ws://localhost:8123/",
+   "ticket": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "iceServers": []
+  }
+ },
+ {
+  "name": "stats result",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.stats.report",
+  "value": {
+   "stats": {
+    "kills": {
+     "value": 47
+    },
+    "match-won": {
+     "value": 3,
+     "current": 1
+    },
+    "fastest-exfil-ms": {
+     "value": 81250
+    }
+   }
+  }
+ },
+ {
+  "name": "stats result empty",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.stats.report",
+  "value": {
+   "stats": {}
+  }
+ },
+ {
+  "name": "stats result with more stats than one build declares",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.stats.report",
+  "value": {
+   "stats": {
+    "s0": {
+     "value": 1
+    },
+    "s1": {
+     "value": 1
+    },
+    "s2": {
+     "value": 1
+    },
+    "s3": {
+     "value": 1
+    },
+    "s4": {
+     "value": 1
+    },
+    "s5": {
+     "value": 1
+    },
+    "s6": {
+     "value": 1
+    },
+    "s7": {
+     "value": 1
+    },
+    "s8": {
+     "value": 1
+    },
+    "s9": {
+     "value": 1
+    },
+    "s10": {
+     "value": 1
+    },
+    "s11": {
+     "value": 1
+    },
+    "s12": {
+     "value": 1
+    },
+    "s13": {
+     "value": 1
+    },
+    "s14": {
+     "value": 1
+    },
+    "s15": {
+     "value": 1
+    },
+    "s16": {
+     "value": 1
+    }
+   }
+  }
+ },
+ {
+  "name": "stats result at the limit",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.stats.report",
+  "value": {
+   "stats": {
+    "kills": {
+     "value": 9007199254740991
+    }
+   }
+  }
+ },
+ {
+  "name": "stats get result",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.stats.get",
+  "value": {
+   "stats": {
+    "kills": {
+     "value": 47
+    }
+   }
+  }
+ },
+ {
+  "name": "stats get result empty",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.stats.get",
+  "value": {
+   "stats": {}
+  }
+ },
+ {
+  "name": "ok response",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/response",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "ok": true,
+   "payload": null
+  }
+ },
+ {
+  "name": "error response",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/response",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "ok": false,
+   "error": {
+    "code": "invalid",
+    "message": "The request is invalid."
+   }
+  }
+ },
+ {
+  "name": "version conflict response",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/response",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "ok": false,
+   "error": {
+    "code": "version_conflict",
+    "message": "m",
+    "currentVersion": 3
+   }
+  }
+ },
+ {
+  "name": "not supported response",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/response",
+  "value": {
+   "mioti": 1,
+   "id": "a1",
+   "ok": false,
+   "error": {
+    "code": "not_supported",
+    "message": "Room results are not supported yet."
+   }
+  }
+ },
+ {
+  "name": "init",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/init",
+  "value": {
+   "mioti": 1,
+   "type": "init"
+  }
+ },
+ {
+  "name": "init-ack",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/initAck",
+  "value": {
+   "mioti": 1,
+   "type": "init-ack",
+   "sdk": "0.1.0"
+  }
+ },
+ {
+  "name": "EXFIL",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "stats": {
+    "kills": {
+     "aggregate": "sum",
+     "maximum": 40
+    },
+    "exfils": {
+     "aggregate": "sum",
+     "maximum": 10
+    },
+    "rounds-won": {
+     "aggregate": "sum",
+     "maximum": 10
+    },
+    "match-won": {
+     "aggregate": "streak"
+    },
+    "fastest-exfil-ms": {
+     "aggregate": "min",
+     "maximum": 600000
+    }
+   },
+   "boards": [
+    {
+     "id": "rounds-won",
+     "stat": "rounds-won",
+     "title": "Rounds won"
+    },
+    {
+     "id": "win-streak",
+     "stat": "match-won",
+     "title": "Best win streak"
+    },
+    {
+     "id": "kills",
+     "stat": "kills",
+     "title": "Kills"
+    },
+    {
+     "id": "fastest-exfil",
+     "stat": "fastest-exfil-ms",
+     "title": "Fastest exfil",
+     "format": "duration"
+    }
+   ]
+  }
+ },
+ {
+  "name": "stats only",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "stats": {
+    "kills": {
+     "aggregate": "sum"
+    }
+   }
+  }
+ },
+ {
+  "name": "no boards",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "stats": {
+    "kills": {
+     "aggregate": "sum"
+    }
+   },
+   "boards": []
+  }
+ },
+ {
+  "name": "aggregate sum",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "stats": {
+    "kills": {
+     "aggregate": "sum"
+    }
+   },
+   "boards": [
+    {
+     "id": "kills",
+     "stat": "kills",
+     "title": "Kills"
+    }
+   ]
+  }
+ },
+ {
+  "name": "aggregate max",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "stats": {
+    "kills": {
+     "aggregate": "max"
+    }
+   },
+   "boards": [
+    {
+     "id": "kills",
+     "stat": "kills",
+     "title": "Kills"
+    }
+   ]
+  }
+ },
+ {
+  "name": "aggregate min",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "stats": {
+    "kills": {
+     "aggregate": "min"
+    }
+   },
+   "boards": [
+    {
+     "id": "kills",
+     "stat": "kills",
+     "title": "Kills"
+    }
+   ]
+  }
+ },
+ {
+  "name": "aggregate last",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "stats": {
+    "kills": {
+     "aggregate": "last"
+    }
+   },
+   "boards": [
+    {
+     "id": "kills",
+     "stat": "kills",
+     "title": "Kills"
+    }
+   ]
+  }
+ },
+ {
+  "name": "aggregate streak",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "stats": {
+    "kills": {
+     "aggregate": "streak"
+    }
+   },
+   "boards": [
+    {
+     "id": "kills",
+     "stat": "kills",
+     "title": "Kills"
+    }
+   ]
+  }
+ },
+ {
+  "name": "maximum 1",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "stats": {
+    "kills": {
+     "aggregate": "sum",
+     "maximum": 1
+    }
+   }
+  }
+ },
+ {
+  "name": "maximum at the limit",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "stats": {
+    "kills": {
+     "aggregate": "max",
+     "maximum": 9007199254740991
+    }
+   }
+  }
+ },
+ {
+  "name": "16 stats",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "stats": {
+    "s0": {
+     "aggregate": "sum"
+    },
+    "s1": {
+     "aggregate": "sum"
+    },
+    "s2": {
+     "aggregate": "sum"
+    },
+    "s3": {
+     "aggregate": "sum"
+    },
+    "s4": {
+     "aggregate": "sum"
+    },
+    "s5": {
+     "aggregate": "sum"
+    },
+    "s6": {
+     "aggregate": "sum"
+    },
+    "s7": {
+     "aggregate": "sum"
+    },
+    "s8": {
+     "aggregate": "sum"
+    },
+    "s9": {
+     "aggregate": "sum"
+    },
+    "s10": {
+     "aggregate": "sum"
+    },
+    "s11": {
+     "aggregate": "sum"
+    },
+    "s12": {
+     "aggregate": "sum"
+    },
+    "s13": {
+     "aggregate": "sum"
+    },
+    "s14": {
+     "aggregate": "sum"
+    },
+    "s15": {
+     "aggregate": "sum"
+    }
+   }
+  }
+ },
+ {
+  "name": "stat ID of 32 characters",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "stats": {
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+     "aggregate": "sum"
+    }
+   }
+  }
+ },
+ {
+  "name": "unknown top-level field",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "stats": {
+    "kills": {
+     "aggregate": "sum"
+    }
+   },
+   "achievements": []
+  }
+ },
+ {
+  "name": "8 boards",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "stats": {
+    "s0": {
+     "aggregate": "sum"
+    },
+    "s1": {
+     "aggregate": "sum"
+    },
+    "s2": {
+     "aggregate": "sum"
+    },
+    "s3": {
+     "aggregate": "sum"
+    },
+    "s4": {
+     "aggregate": "sum"
+    },
+    "s5": {
+     "aggregate": "sum"
+    },
+    "s6": {
+     "aggregate": "sum"
+    },
+    "s7": {
+     "aggregate": "sum"
+    }
+   },
+   "boards": [
+    {
+     "id": "b0",
+     "stat": "s0",
+     "title": "Board 0"
+    },
+    {
+     "id": "b1",
+     "stat": "s1",
+     "title": "Board 1"
+    },
+    {
+     "id": "b2",
+     "stat": "s2",
+     "title": "Board 2"
+    },
+    {
+     "id": "b3",
+     "stat": "s3",
+     "title": "Board 3"
+    },
+    {
+     "id": "b4",
+     "stat": "s4",
+     "title": "Board 4"
+    },
+    {
+     "id": "b5",
+     "stat": "s5",
+     "title": "Board 5"
+    },
+    {
+     "id": "b6",
+     "stat": "s6",
+     "title": "Board 6"
+    },
+    {
+     "id": "b7",
+     "stat": "s7",
+     "title": "Board 7"
+    }
+   ]
+  }
+ },
+ {
+  "name": "board ID of 32 characters",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "stats": {
+    "kills": {
+     "aggregate": "sum"
+    }
+   },
+   "boards": [
+    {
+     "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "stat": "kills",
+     "title": "Kills"
+    }
+   ]
+  }
+ },
+ {
+  "name": "board title of 40 characters",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "stats": {
+    "kills": {
+     "aggregate": "sum"
+    }
+   },
+   "boards": [
+    {
+     "id": "kills",
+     "stat": "kills",
+     "title": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   ]
+  }
+ },
+ {
+  "name": "board title of 40 UTF-16 units",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "stats": {
+    "kills": {
+     "aggregate": "sum"
+    }
+   },
+   "boards": [
+    {
+     "id": "kills",
+     "stat": "kills",
+     "title": "🏆🏆🏆🏆🏆🏆🏆🏆🏆🏆🏆🏆🏆🏆🏆🏆🏆🏆🏆🏆"
+    }
+   ]
+  }
+ },
+ {
+  "name": "board title with accents and emoji",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "stats": {
+    "kills": {
+     "aggregate": "sum"
+    }
+   },
+   "boards": [
+    {
+     "id": "kills",
+     "stat": "kills",
+     "title": "Éliminations 💀"
+    }
+   ]
+  }
+ },
+ {
+  "name": "board format number",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "stats": {
+    "kills": {
+     "aggregate": "sum"
+    }
+   },
+   "boards": [
+    {
+     "id": "kills",
+     "stat": "kills",
+     "title": "Kills",
+     "format": "number"
+    }
+   ]
+  }
+ },
+ {
+  "name": "board format duration",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "stats": {
+    "kills": {
+     "aggregate": "min"
+    }
+   },
+   "boards": [
+    {
+     "id": "kills",
+     "stat": "kills",
+     "title": "Kills",
+     "format": "duration"
+    }
+   ]
+  }
+ },
+ {
+  "name": "leaderboard",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardResponse",
+  "value": {
+   "entries": [
+    {
+     "rank": 1,
+     "display_name": "Ana",
+     "score": 42,
+     "achieved_at": "2026-12-21T10:00:00Z"
+    },
+    {
+     "rank": 1,
+     "display_name": "Bo",
+     "score": 42,
+     "achieved_at": "2026-12-21T10:00:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "name": "empty leaderboard",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardResponse",
+  "value": {
+   "entries": []
+  }
+ },
+ {
+  "name": "error",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/errorBody",
+  "value": {
+   "error": "invalid",
+   "field": "limit",
+   "message": "limit must be 1 to 50",
+   "request_id": "r1"
+  }
+ },
+ {
+  "name": "rate limited",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/errorBody",
+  "value": {
+   "error": "rate_limited",
+   "message": "m",
+   "request_id": "r1",
+   "retry_after": 60
+  }
+ },
+ {
+  "name": "request",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboard",
+  "value": {
+   "method": "GET",
+   "path": {
+    "game": "gam_01MA6000000000000000000001",
+    "board": "main"
+   },
+   "query": {
+    "limit": 10
+   }
+  }
+ },
+ {
+  "name": "request without limit",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboard",
+  "value": {
+   "method": "GET",
+   "path": {
+    "game": "gam_01MA6000000000000000000001",
+    "board": "main"
+   },
+   "query": {}
+  }
+ },
+ {
+  "name": "boards",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "rounds-won",
+     "title": "Rounds won",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "boards of a game with four",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "rounds-won",
+     "title": "Rounds won",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "win-streak",
+     "title": "Best win streak",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 9,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 2,
+       "display_name": "Jake",
+       "score": 4,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "kills",
+     "title": "Kills",
+     "format": "number",
+     "order": "higher",
+     "entries": []
+    },
+    {
+     "id": "fastest-exfil",
+     "title": "Fastest exfil",
+     "format": "duration",
+     "order": "lower",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Bo",
+       "score": 81250,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 2,
+       "display_name": "Jake",
+       "score": 95000,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "boards none declared and no main entries",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": []
+  }
+ },
+ {
+  "name": "boards legacy main",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "main",
+     "title": "Top scores",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "boards eight",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "b0",
+     "title": "Board 0",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "b1",
+     "title": "Board 1",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "title": "Board 2",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "b3",
+     "title": "Board 3",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "b4",
+     "title": "Board 4",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "b5",
+     "title": "Board 5",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "b6",
+     "title": "Board 6",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    },
+    {
+     "id": "b7",
+     "title": "Board 7",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "boards 50 entries",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "kills",
+     "title": "Kills",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      },
+      {
+       "rank": 1,
+       "display_name": "Ana",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "boards title of 40 characters",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboardsResponse",
+  "value": {
+   "boards": [
+    {
+     "id": "kills",
+     "title": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "format": "number",
+     "order": "higher",
+     "entries": [
+      {
+       "rank": 1,
+       "display_name": "Jake",
+       "score": 42,
+       "achieved_at": "2026-12-22T20:00:00Z"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "boards request",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboards",
+  "value": {
+   "method": "GET",
+   "path": {
+    "game": "gam_01MA6000000000000000000001"
+   },
+   "query": {
+    "limit": 10
+   }
+  }
+ },
+ {
+  "name": "boards request without limit",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboards",
+  "value": {
+   "method": "GET",
+   "path": {
+    "game": "gam_01MA6000000000000000000001"
+   },
+   "query": {}
+  }
+ },
+ {
+  "name": "boards request limit 50",
+  "ref": "urn:mioti:protocol:v1:http#/$defs/publicLeaderboards",
+  "value": {
+   "method": "GET",
+   "path": {
+    "game": "gam_01MA6000000000000000000001"
+   },
+   "query": {
+    "limit": 50
+   }
+  }
+ },
+ {
+  "name": "create",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  }
+ },
+ {
+  "name": "create public",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "public": true
+  }
+ },
+ {
+  "name": "create a six-seat room",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "maxPlayers": 6
+  }
+ },
+ {
+  "name": "create with maxPlayers 5",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "maxPlayers": 5
+  }
+ },
+ {
+  "name": "create with maxPlayers as a string",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "maxPlayers": "6"
+  }
+ },
+ {
+  "name": "create with public as a string",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "public": "yes"
+  }
+ },
+ {
+  "name": "create with directFirst",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "directFirst": true
+  }
+ },
+ {
+  "name": "create with null resume",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "resume": null
+  }
+ },
+ {
+  "name": "join",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "code": "ABCDEFG"
+  }
+ },
+ {
+  "name": "join by the old room field",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "room": "ABCDEFG"
+  }
+ },
+ {
+  "name": "join with a lower-case code",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "code": "abcdefg"
+  }
+ },
+ {
+  "name": "join with spaces around the code",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "code": " ABCDEFG "
+  }
+ },
+ {
+  "name": "join by discovery with an empty code",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "code": "",
+   "discover": true
+  }
+ },
+ {
+  "name": "join with directFirst",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "code": "ABCDEFG",
+   "directFirst": true
+  }
+ },
+ {
+  "name": "join by discovery",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "discover": true
+  }
+ },
+ {
+  "name": "signal from the host",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "signal",
+   "to": "g00000000001",
+   "data": {
+    "type": "offer",
+    "sdp": "v=0"
+   }
+  }
+ },
+ {
+  "name": "signal by the old guest field",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "signal",
+   "guest": "g00000000001",
+   "data": {
+    "type": "offer",
+    "sdp": "v=0"
+   }
+  }
+ },
+ {
+  "name": "signal by the old signal field",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "signal",
+   "to": "g00000000001",
+   "signal": {
+    "type": "offer",
+    "sdp": "v=0"
+   }
+  }
+ },
+ {
+  "name": "signal from a guest",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "signal",
+   "to": "host",
+   "data": {
+    "type": "answer",
+    "sdp": "v=0"
+   }
+  }
+ },
+ {
+  "name": "lock",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "lock"
+  }
+ },
+ {
+  "name": "lock true",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "lock",
+   "locked": true
+  }
+ },
+ {
+  "name": "unlock",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "lock",
+   "locked": false
+  }
+ },
+ {
+  "name": "lock by the old lock field",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "lock",
+   "lock": false
+  }
+ },
+ {
+  "name": "leave",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "leave"
+  }
+ },
+ {
+  "name": "leave as a guest",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "leave"
+  }
+ },
+ {
+  "name": "ping",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "ping"
+  }
+ },
+ {
+  "name": "frame of 16000 bytes",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "signal",
+   "to": "g00000000001",
+   "data": {
+    "sdp": {
+     "$repeat": "x",
+     "count": 15945
+    }
+   }
+  }
+ },
+ {
+  "name": "room",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "room",
+   "code": "ABCDEFG",
+   "room": "ABCDEFG",
+   "id": "host",
+   "host": true,
+   "resume": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+   "locked": false
+  }
+ },
+ {
+  "name": "room for a guest",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "room",
+   "code": "ABCDEFG",
+   "id": "Zx9_-a1b2c3d",
+   "host": false,
+   "resume": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+   "locked": true
+  }
+ },
+ {
+  "name": "guest",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "guest",
+   "id": "Zx9_-a1b2c3d",
+   "guest": "Zx9_-a1b2c3d"
+  }
+ },
+ {
+  "name": "guest direct first",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "guest",
+   "id": "Zx9_-a1b2c3d",
+   "directFirst": true
+  }
+ },
+ {
+  "name": "relayed signal",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "signal",
+   "from": "host",
+   "to": "Zx9_-a1b2c3d",
+   "data": {
+    "type": "offer",
+    "sdp": "v=0"
+   }
+  }
+ },
+ {
+  "name": "lock state",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "lock",
+   "locked": true
+  }
+ },
+ {
+  "name": "pong",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "pong"
+  }
+ },
+ {
+  "name": "left",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "left",
+   "id": "Zx9_-a1b2c3d"
+  }
+ },
+ {
+  "name": "roster",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "roster",
+   "seats": [
+    {
+     "id": "host",
+     "name": "Ana"
+    },
+    {
+     "id": "g00000000001",
+     "name": "Ben"
+    }
+   ]
+  }
+ },
+ {
+  "name": "roster of six",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "roster",
+   "seats": [
+    {
+     "id": "host",
+     "name": "A"
+    },
+    {
+     "id": "g00000000001",
+     "name": "B"
+    },
+    {
+     "id": "g00000000002",
+     "name": "B"
+    },
+    {
+     "id": "g00000000003",
+     "name": "B"
+    },
+    {
+     "id": "g00000000004",
+     "name": "B"
+    },
+    {
+     "id": "g00000000005",
+     "name": "B"
+    }
+   ]
+  }
+ },
+ {
+  "name": "closed",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "closed"
+  }
+ },
+ {
+  "name": "error",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "error",
+   "error": "full"
+  }
+ }
+]

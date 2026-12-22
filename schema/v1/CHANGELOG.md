@@ -3,6 +3,23 @@
 Revisions within protocol 1 only add: new message types, new optional fields, new error codes. Anything
 that would reject a message protocol 1 accepts needs protocol 2.
 
+## 1.3.0
+
+Stats and declared leaderboards. The game file, `mioti.json` at the root of a build, is described by
+the new [`game.schema.json`](game.schema.json): 1 to 16 stats, each with an aggregate (`sum`, `max`,
+`min`, `last`, `streak`) and an optional `maximum`, and up to 8 boards that each show one stat, with
+a title and a format (`number` or `duration`). Its rules across fields are stated as
+`x-mioti-maxFileBytes`, `x-mioti-boardStatsDeclared` and `x-mioti-uniqueKeys`.
+
+Bridge requests `stats.report` (what happened in a match, which the platform adds up as the live
+build declares), `stats.get` (the player's own stats) and `stats.reportRoom` (a room host's results
+per seat, which always fails with `not_supported` for now, so it has no result yet). New bridge error
+code `not_supported`. Stats from a session that opened a room get `invalid`, as scores do. `score` answers
+`invalid` for a board a declared stat feeds, and boards fed by a `min` stat rank lowest first.
+
+Public route `GET /public/v1/leaderboards/{game}`: every declared board of the live build, in order,
+with its title, format, order and top entries.
+
 ## 1.2.0
 
 Bridge requests `multiplayer.share` (the shell leaves fullscreen and opens its Invite panel),
