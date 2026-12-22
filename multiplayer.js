@@ -44,9 +44,16 @@ function channelOf(options) {
 const secure = url => url.startsWith('wss://') || /^ws:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?\//.test(url);
 
 export async function openRoom(options = {}) {
-  const { code, discover = false, publicRoom = false, maxPlayers = 4, relayOnly = false,
+  const { code, discover = false, publicRoom = false, maxPlayers = 4, queue, capacity, relayOnly = false,
     onMessage = () => {}, onPeer = () => {}, onStatus = () => {}, onRoster = () => {} } = options;
   const creating = code === undefined && !discover;
+  const queued = queue !== undefined;
+  if (queued && (typeof queue !== 'string' || !/^[a-z0-9-]{1,32}$/.test(queue)))
+    throw new Error('queue must match ^[a-z0-9-]{1,32}$.');
+  if (queued && creating && (publicRoom !== true || ![2, 4].includes(capacity) || Object.hasOwn(options, 'maxPlayers')))
+    throw new Error('a queued room must be public with capacity 2 or 4, and no maxPlayers.');
+  if (queued && !creating && !discover)
+    throw new Error('queue is only valid for discovery or queued room creation.');
   const peers = new Map();
   let socket, resume, closed = false, retry = 0, ping, pongDeadline, reconnectTimer;
   let roomCode = code?.trim().toUpperCase(), playerId, locked = false;
@@ -269,7 +276,9 @@ export async function openRoom(options = {}) {
       const timer = setTimeout(() => ws.close(), 12000);
       ws.onopen = () => sendSignal({
         type:creating ? 'create' : 'join', ticket, code:roomCode, resume, discover, public:publicRoom,
-        ...(creating && maxPlayers === 6 ? {maxPlayers} : {}),
+        ...(queue !== undefined ? {queue} : {}),
+        ...(creating && queue !== undefined ? {capacity} : {}),
+        ...(creating && queue === undefined && maxPlayers === 6 ? {maxPlayers} : {}),
         directFirst:!relayOnly && stun.length > 0
       });
       ws.onmessage = async e => {
@@ -319,6 +328,7 @@ export async function openRoom(options = {}) {
             if (next) { roster = next; onRoster(room.roster); }
           } else if (m.type === 'left') drop(m.id);
           else if (m.type === 'closed') room.close();
+          else if (m.type === 'full') { locked = true; onStatus('full'); }
           else if (m.type === 'lock') { locked = m.locked; onStatus(locked ? 'locked' : 'unlocked'); }
         } catch { onStatus('negotiation_failed'); }
       };

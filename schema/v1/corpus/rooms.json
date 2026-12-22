@@ -965,5 +965,127 @@
    "type": "hello"
   },
   "expect": "invalid"
+ },
+ {
+  "name": "create queued room for two",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "public": true,
+   "queue": "casual-1v1",
+   "capacity": 2
+  },
+  "expect": "valid",
+  "role": "new"
+ },
+ {
+  "name": "create queued room for four",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "public": true,
+   "queue": "ranked-2v2",
+   "capacity": 4
+  },
+  "expect": "valid",
+  "role": "new"
+ },
+ {
+  "name": "discover named queue",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "discover": true,
+   "queue": "casual-1v1"
+  },
+  "expect": "valid",
+  "role": "new"
+ },
+ {
+  "name": "queued room must be public",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "public": false,
+   "queue": "casual",
+   "capacity": 2
+  },
+  "expect": "invalid",
+  "role": "new"
+ },
+ {
+  "name": "queued room needs capacity",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "public": true,
+   "queue": "casual"
+  },
+  "expect": "invalid",
+  "role": "new"
+ },
+ {
+  "name": "queued capacity cannot be three",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "public": true,
+   "queue": "casual",
+   "capacity": 3
+  },
+  "expect": "invalid",
+  "role": "new"
+ },
+ {
+  "name": "queued room does not use legacy max players",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "create",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "public": true,
+   "queue": "casual",
+   "capacity": 2,
+   "maxPlayers": 6
+  },
+  "expect": "invalid",
+  "role": "new"
+ },
+ {
+  "name": "queue name is lowercase slug",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "discover": true,
+   "queue": "Casual"
+  },
+  "expect": "invalid",
+  "role": "new"
+ },
+ {
+  "name": "queue is discovery only",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "join",
+   "ticket": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "code": "ABCDEFG",
+   "queue": "casual"
+  },
+  "expect": "invalid",
+  "role": "new"
+ },
+ {
+  "name": "queued room full",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "full"
+  },
+  "expect": "valid"
  }
 ]

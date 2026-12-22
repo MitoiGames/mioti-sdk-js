@@ -103,7 +103,9 @@ for booleans), and the console shows, once per stat, a declaration to paste into
 way you can report first and declare after. MIOTI itself never accepts undeclared stats.
 
 **Multiplayer.** `multiplayer.js` adds rooms over WebRTC for signed-in players, with a reliable
-channel and a fast one, and JSON or binary messages. See [MULTIPLAYER.md](MULTIPLAYER.md).
+channel and a fast one, and JSON or binary messages. Named 2/4-player matchmaking queues isolate
+`quickJoin({queue})` by exact game and build; private custom rooms remain code-only. See
+[MULTIPLAYER.md](MULTIPLAYER.md).
 
 **Input.** `ready()` includes `input`, the shell's hint about the device (`touch`, `pointer`,
 `gamepads`), so the first screen can show the right prompts. Call `setInputMode('kbm' | 'gamepad' |
