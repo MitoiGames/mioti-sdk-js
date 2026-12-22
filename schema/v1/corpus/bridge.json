@@ -529,7 +529,7 @@
    "payload": {
     "slot": 0,
     "data": {
-     "$repeat": "\u00e9",
+     "$repeat": "é",
      "count": 5242880
     }
    }
@@ -1998,6 +1998,46 @@
   "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.config",
   "value": {
    "signalingUrl": "https://rooms.example/v1",
+   "ticket": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "iceServers": []
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "config result loopback ws url",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.config",
+  "value": {
+   "signalingUrl": "ws://127.0.0.1:8123/rooms",
+   "ticket": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "iceServers": []
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "config result localhost ws url",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.config",
+  "value": {
+   "signalingUrl": "ws://localhost:8123/",
+   "ticket": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "iceServers": []
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "config result ws url off loopback",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.config",
+  "value": {
+   "signalingUrl": "ws://rooms.example/v1",
+   "ticket": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "iceServers": []
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "config result ws url posing as loopback",
+  "ref": "urn:mioti:protocol:v1:bridge#/$defs/result.multiplayer.config",
+  "value": {
+   "signalingUrl": "ws://127.0.0.1.example/v1",
    "ticket": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
    "iceServers": []
   },

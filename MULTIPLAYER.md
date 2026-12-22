@@ -43,11 +43,12 @@ async function start(mode, code) {
   }
 }
 
-// From your own simulation tick, e.g. 10 to 20 times per second
+// From your own simulation tick, e.g. 10 to 30 times per second. Snapshots go on the fast
+// channel: a lost one is replaced by the next, instead of holding it up.
 function tick() {
   if (!room?.isHost) return;
   simulate();
-  room.broadcast({state: snapshot()});
+  room.broadcast({state: snapshot()}, {channel: 'fast'});
 }
 
 // From guest input
@@ -72,7 +73,8 @@ Existing game builds retain their bundled JavaScript. To adopt these changes, re
 
 - `createRoom({...options, publicRoom:true})` opts into discovery. Default rooms are code-only. Set `maxPlayers: 6` when calling `createRoom` once your game supports six players. The default remains four. `quickJoin(options)` (also available as `findRoom(options)`) joins an open public room for this exact game and build. Discovery may lag briefly.
 - `room.id` is `host` or an opaque guest ID. `room.peers` lists connected IDs. Only the host connects to all guests. Guests can send to the host only.
-- `room.send(id, json)` returns false if disconnected, congested or over 16 KiB. Drop old snapshots under load. `room.broadcast(json)` sends to connected peers. Channels are reliable and ordered.
+- `room.send(id, message)` returns false if disconnected, congested or over 16 KiB. `room.broadcast(message)` sends to connected peers, encoding once. A message is any JSON value, or binary: an `ArrayBuffer` or a typed array, which arrives as an `ArrayBuffer`.
+- Each peer has two channels. `game`, the default, is reliable and ordered: use it for events that must arrive, such as hits, chat and round results. `fast` is unordered and never retransmits: use it for snapshots and inputs where only the newest one matters. Pass `{channel: 'fast'}` as the last argument to `send` or `broadcast`. Under load, `fast` drops the message (and `send` returns false) instead of queuing it. `onMessage(id, message, {channel})` says which channel a message came on.
 - `room.lock(true)` and `room.lock(false)` control new arrivals. `room.close()` leaves. If the host leaves the room closes. There is no host migration.
 - Brief disconnects reconnect automatically in the same page. A seat is held for 45 seconds. `room.reconnect()` retries manually. A reload loses the in-memory reconnect secret. Rooms last up to two hours.
 - Use `relayOnly:true` for relay testing or if players should not share direct ICE addresses. Normal play permits direct WebRTC and relay fallback. `await room.transport(id)` reports the selected local candidate type.

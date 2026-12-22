@@ -46,7 +46,7 @@ jobs:
       - name: Collect assets
         run: |
           mkdir release
-          cp dist/mioti-sdk.js dist/mioti-sdk.iife.js dist/multiplayer.js release/
+          cp dist/mioti-sdk.js dist/mioti-sdk.iife.js dist/mioti-sdk-engine.iife.js dist/multiplayer.js release/
           npm pack --pack-destination release
           (cd release && sha256sum -- * > SHA256SUMS && cat SHA256SUMS)
       # GitHub stores attestations only for public repositories on the organization's plan.

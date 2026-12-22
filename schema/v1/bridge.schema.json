@@ -416,8 +416,9 @@
       ],
       "properties": {
         "signalingUrl": {
+          "description": "`wss://` from MIOTI. Local test servers, such as `mioti preview`, use `ws://` on loopback.",
           "type": "string",
-          "pattern": "^wss://"
+          "pattern": "^(wss://|ws://(127\\.0\\.0\\.1|localhost|\\[::1\\])(:[0-9]+)?/)"
         },
         "ticket": {
           "$ref": "urn:mioti:protocol:v1:defs#/$defs/ticket"
