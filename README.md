@@ -35,8 +35,12 @@ Every call returns a promise. A failed call rejects with a `MiotiError` whose `c
 and a leaderboard in `localStorage`, so you can build without the platform. `getMioti().mode` tells
 you which mode is running.
 
-**Multiplayer.** `multiplayer.js` adds rooms over WebRTC for signed-in players. See
-[MULTIPLAYER.md](MULTIPLAYER.md).
+**Multiplayer.** `multiplayer.js` adds rooms over WebRTC for signed-in players, with a reliable
+channel and a fast one, and JSON or binary messages. See [MULTIPLAYER.md](MULTIPLAYER.md).
+
+**Engines.** `mioti-sdk-engine.iife.js` holds the SDK and rooms in one classic script, with a
+string-only interface (`Mioti.callJson`, `Mioti.rooms`) for engine wrappers such as the Godot
+addon.
 
 **Existing localStorage saves.** [`examples/local-saves/`](examples/local-saves) moves a game that
 already saves to `localStorage` onto cloud saves without changing the game.

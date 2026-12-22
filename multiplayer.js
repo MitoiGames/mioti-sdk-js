@@ -1,17 +1,40 @@
-// Optional ES module. Copy next to mioti-sdk.js. One host, up to three guests.
+// Optional ES module. Copy next to mioti-sdk.js. One host, up to three guests (five with maxPlayers: 6).
 // All peer inputs are untrusted. Only the host should advance the game simulation.
+//
+// Each peer has two data channels: `game`, reliable and ordered (the default), and `fast`,
+// unordered with no retransmits, for snapshots and inputs where only the newest one matters.
+// Messages are JSON values or binary (an ArrayBuffer or a typed array), up to 16 KiB either way.
 import * as sdk from './mioti-sdk.js';
 const { multiplayerConfig } = sdk;
 export const invitedRoom = async () => (await sdk.multiplayerInvite?.().catch(() => null))?.code ?? null;
 const displayInvite = code => sdk.multiplayerInvite?.(code).catch(() => {});
 
+const MAX_MESSAGE = 16384;
+const CHANNELS = ['game', 'fast'];
 const encoder = new TextEncoder();
 function fits(data) {
-  return typeof data === 'string' && data.length <= 16384 && encoder.encode(data).length <= 16384;
+  if (data instanceof ArrayBuffer) return data.byteLength <= MAX_MESSAGE;
+  return typeof data === 'string' && data.length <= MAX_MESSAGE && encoder.encode(data).length <= MAX_MESSAGE;
 }
-function writable(channel) {
-  return channel?.readyState === 'open' && channel.bufferedAmount <= 65536;
+// The reliable channel queues up to 64 KiB. The fast channel drops instead: a late snapshot is
+// worse than none.
+function writable(channel, fast) {
+  return channel?.readyState === 'open' && channel.bufferedAmount <= (fast ? MAX_MESSAGE : 65536);
 }
+// What a channel sends for a message: binary as is, anything else as JSON. Null if too large.
+function encode(message) {
+  let data = message;
+  if (ArrayBuffer.isView(message)) data = message.buffer.slice(message.byteOffset, message.byteOffset + message.byteLength);
+  else if (!(message instanceof ArrayBuffer)) data = JSON.stringify(message);
+  return fits(data) ? data : null;
+}
+function channelOf(options) {
+  const channel = options?.channel ?? 'game';
+  if (!CHANNELS.includes(channel)) throw new Error('channel must be "game" or "fast".');
+  return channel;
+}
+// Loopback signaling is for local test servers, such as `mioti preview --players`.
+const secure = url => url.startsWith('wss://') || /^ws:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?\//.test(url);
 
 export async function openRoom(options = {}) {
   const { code, discover = false, publicRoom = false, maxPlayers = 4, relayOnly = false,
@@ -38,24 +61,27 @@ export async function openRoom(options = {}) {
     get isHost() { return playerId === 'host'; },
     get locked() { return locked; },
     get peers() { return [...peers.keys()].filter(id => peers.get(id).open); },
-    send(id, message) {
-      const ch = peers.get(id)?.channel;
-      if (!writable(ch)) return false;
-      const json = JSON.stringify(message);
-      if (!fits(json)) return false;
-      ch.send(json);
+    send(id, message, options) {
+      const name = channelOf(options);
+      const peer = peers.get(id);
+      const ch = peer?.open ? peer[name] : undefined;
+      if (!writable(ch, name === 'fast')) return false;
+      const data = encode(message);
+      if (data === null) return false;
+      ch.send(data);
       return true;
     },
-    broadcast(message) {
+    broadcast(message, options) {
+      const name = channelOf(options);
       // Encode a simulation update once, regardless of room size.
-      let json;
+      let data;
       for (const peer of peers.values()) {
-        if (!peer.open || !writable(peer.channel)) continue;
-        if (json === undefined) {
-          json = JSON.stringify(message);
-          if (!fits(json)) return;
+        if (!peer.open || !writable(peer[name], name === 'fast')) continue;
+        if (data === undefined) {
+          data = encode(message);
+          if (data === null) return;
         }
-        peer.channel.send(json);
+        peer[name].send(data);
       }
     },
     lock(value = true) {
@@ -116,9 +142,28 @@ export async function openRoom(options = {}) {
     const pc = new RTCPeerConnection({iceServers, iceTransportPolicy: relayOnly ? 'relay' : 'all'});
     const p = {pc, direct, open:false};
     peers.set(id, p);
+    function receive(channel, name) {
+      channel.binaryType = 'arraybuffer';
+      channel.onmessage = e => {
+        if (!p.open || peers.get(id) !== p || p[name] !== channel || !fits(e.data)) return;
+        let value = e.data;
+        if (typeof value === 'string') {
+          try { value = JSON.parse(value); } catch { return; }
+        }
+        onMessage(id, value, {channel: name});
+      };
+    }
     function attach(channel) {
-      if (p.channel || peers.get(id) !== p) return channel.close();
-      p.channel = channel;
+      if (channel.label === 'fast') {
+        if (p.fast || peers.get(id) !== p) return channel.close();
+        p.fast = channel;
+        receive(channel, 'fast');
+        // Losing the fast channel loses only speed: the peer stays on `game`.
+        channel.onclose = () => { if (p.fast === channel) p.fast = undefined; };
+        return;
+      }
+      if (p.game || peers.get(id) !== p) return channel.close();
+      p.game = channel;
       channel.onopen = () => {
         if (peers.get(id) !== p) return;
         clearTimeout(p.fallback);
@@ -127,12 +172,7 @@ export async function openRoom(options = {}) {
         p.open = true;
         onPeer(id, true);
       };
-      channel.onmessage = e => {
-        if (peers.get(id) !== p || p.channel !== channel || !fits(e.data)) return;
-        let value;
-        try { value = JSON.parse(e.data); } catch { return; }
-        onMessage(id, value);
-      };
+      receive(channel, 'game');
       channel.onclose = () => {
         if (peers.get(id) !== p) return;
         // The host may replace an unfinished direct attempt with a relay offer.
@@ -141,8 +181,10 @@ export async function openRoom(options = {}) {
         if (!room.isHost) guestFailure();
       };
     }
-    if (room.isHost) attach(pc.createDataChannel('game'));
-    else pc.ondatachannel = e => attach(e.channel);
+    if (room.isHost) {
+      attach(pc.createDataChannel('game'));
+      attach(pc.createDataChannel('fast', {ordered: false, maxRetransmits: 0}));
+    } else pc.ondatachannel = e => attach(e.channel);
     pc.onconnectionstatechange = () => {
       if (pc.connectionState !== 'failed' || peers.get(id) !== p) return;
       if (p.direct && !p.open) return; // The host's fallback timer owns this attempt.
@@ -186,7 +228,7 @@ export async function openRoom(options = {}) {
       return refreshing;
     }
     if (closed) return;
-    if (!signalingUrl.startsWith('wss://')) throw new Error('Secure signaling required.');
+    if (!secure(signalingUrl)) throw new Error('Secure signaling required.');
     return new Promise((resolve, reject) => {
       const ws = socket = new WebSocket(signalingUrl);
       let admitted = false;
