@@ -26,7 +26,7 @@ async function harness(t, options={}) {
   t.after(async () => {
     await rm(dir,{recursive:true});
   });
-  const {createRoom,joinRoom} = await import(pathToFileURL(module));
+  const {createRoom,joinRoom,quickJoin} = await import(pathToFileURL(module));
   const glue = options.glue ? await import(pathToFileURL(glueFile)) : undefined;
   const sockets = [], channels = [], fast = [], events = [], delivered = [], connections = [], rosters = [];
   const originalSocket = globalThis.WebSocket;
@@ -61,8 +61,8 @@ async function harness(t, options={}) {
     close() {}
   };
   t.mock.timers.enable({apis:['Date','setTimeout','setInterval'],now:1770000000000});
-  let open=options.guest ? opts=>joinRoom('ABCDEFG',opts) : createRoom;
-  if (glue) open=()=>glue.open(options.guest?'join':'create','ABCDEFG',JSON.stringify(options.roomOptions??{}));
+  let open=options.guest ? opts=>joinRoom('ABCDEFG',opts) : options.discover ? quickJoin : createRoom;
+  if (glue) open=()=>glue.open(options.discover?'find':options.guest?'join':'create','ABCDEFG',JSON.stringify(options.roomOptions??{}));
   const opening = open({...options,onStatus:s=>events.push(s), onRoster:r=>rosters.push(r), onMessage:(from,m,info)=>delivered.push(options.withInfo?{from,m,channel:info?.channel}:m)});
   await Promise.resolve();
   // A refused signaling URL rejects before any socket opens.
@@ -165,6 +165,21 @@ test('public hosts preserve discovery checks, forced relay stays private and ref
     assert.equal(c.config.iceTransportPolicy,'relay');
     assert.equal(c.config.iceServers[1].username,'temp-2');
   }
+});
+
+test('queued rooms and discovery send exact queue scope and capacity', async t => {
+  const host = await harness(t,{publicRoom:true,queue:'casual-1v1',capacity:2});
+  assert.deepEqual(Object.fromEntries(Object.entries(host.ws.sent[0]).filter(([key]) =>
+    ['public','queue','capacity'].includes(key))), {public:true,queue:'casual-1v1',capacity:2});
+});
+
+test('named Quick Join sends its queue and full locks the local room', async t => {
+  const {ws,room,events}=await harness(t,{discover:true,queue:'casual-1v1'});
+  assert.equal(ws.sent[0].discover,true);
+  assert.equal(ws.sent[0].queue,'casual-1v1');
+  await ws.receive({type:'full'});
+  assert.equal(room.locked,true);
+  assert.equal(events.at(-1),'full');
 });
 
 test('a guest with no working WebRTC path cannot create an endless reconnect loop',async t=>{
@@ -313,6 +328,16 @@ test('engine glue: open, poll events in order, send a batch', async t => {
   glue.close(handle);
   assert.equal(glue.poll(handle),'null');
   assert.equal(glue.send(handle,'[]'),0);
+});
+
+test('engine glue carries named queue options and full status', async t => {
+  const {ws,glue,handle}=await harness(t,{glue:true,roomOptions:{publicRoom:true,queue:'casual-1v1',capacity:2}});
+  assert.equal(ws.sent[0].queue,'casual-1v1');
+  assert.equal(ws.sent[0].capacity,2);
+  await ws.receive({type:'full'});
+  const poll=JSON.parse(glue.poll(handle));
+  assert.equal(poll.locked,true);
+  assert.deepEqual(poll.events.at(-1),{t:'status',status:'full'});
 });
 
 test('engine glue: a queue nobody polls drops messages, not peer or status events', async t => {

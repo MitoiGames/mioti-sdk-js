@@ -50,7 +50,7 @@ export type {
 } from './protocol';
 export type { MockOptions } from './mock';
 
-export const SDK_VERSION = '0.4.0';
+export const SDK_VERSION = '0.5.0';
 export const PROTOCOL_VERSION = PROTOCOL;
 /** Calls fail with `unavailable` after this long, including time waiting for the shell. */
 export const TIMEOUT_MS = 10_000;

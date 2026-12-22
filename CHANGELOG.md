@@ -3,6 +3,14 @@
 This project follows [semantic versioning](https://semver.org). The protocol schema has its own
 changelog in [`schema/v1/CHANGELOG.md`](schema/v1/CHANGELOG.md).
 
+## 0.5.0
+
+- Named matchmaking queues for public rooms. `createRoom({publicRoom:true, queue, capacity})` opens a
+  2- or 4-seat queued room; `quickJoin({queue})` discovers only that exact game, build and queue.
+  Queued rooms lock at capacity and report `full`. Legacy unnamed discovery and 4/6-seat custom
+  rooms remain compatible.
+- Protocol schema revision 1.4.0.
+
 ## 0.4.0
 
 - Stats and declared leaderboards. `reportStats(stats)` reports what happened in a match and

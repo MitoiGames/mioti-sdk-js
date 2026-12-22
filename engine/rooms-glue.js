@@ -35,6 +35,8 @@ function options(json) {
   const picked = {};
   if (given.publicRoom === true) picked.publicRoom = true;
   if (given.maxPlayers === 6) picked.maxPlayers = 6;
+  if (typeof given.queue === 'string') picked.queue = given.queue;
+  if (given.capacity === 2 || given.capacity === 4) picked.capacity = given.capacity;
   if (given.relayOnly === true) picked.relayOnly = true;
   return picked;
 }

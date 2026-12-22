@@ -3,6 +3,13 @@
 Revisions within protocol 1 only add: new message types, new optional fields, new error codes. Anything
 that would reject a message protocol 1 accepts needs protocol 2.
 
+## 1.4.0
+
+Named matchmaking queues: queued room creation carries `queue`, public `true` and a 2- or 4-seat
+`capacity`; discovery can name the same queue. Queued rooms lock automatically at capacity and the
+room service sends `full` to every member. Unnamed discovery and legacy 4/6-seat custom rooms remain
+valid.
+
 ## 1.3.0
 
 Stats and declared leaderboards. The game file, `mioti.json` at the root of a build, is described by
