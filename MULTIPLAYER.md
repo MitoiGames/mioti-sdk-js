@@ -75,6 +75,7 @@ Existing game builds retain their bundled JavaScript. To adopt these changes, re
 - `room.id` is `host` or an opaque guest ID. `room.peers` lists connected IDs. Only the host connects to all guests. Guests can send to the host only.
 - `room.send(id, message)` returns false if disconnected, congested or over 16 KiB. `room.broadcast(message)` sends to connected peers, encoding once. A message is any JSON value, or binary: an `ArrayBuffer` or a typed array, which arrives as an `ArrayBuffer`.
 - Each peer has two channels. `game`, the default, is reliable and ordered: use it for events that must arrive, such as hits, chat and round results. `fast` is unordered and never retransmits: use it for snapshots and inputs where only the newest one matters. Pass `{channel: 'fast'}` as the last argument to `send` or `broadcast`. Under load, `fast` drops the message (and `send` returns false) instead of queuing it. `onMessage(id, message, {channel})` says which channel a message came on.
+- `room.roster` lists who is in the room, host first: `[{id, name}]`, where `name` is the player's display name, as on leaderboards. `onRoster(roster)` is called whenever it changes. Names aren't unique and aren't account identifiers; use `id` to tell players apart. Every member is signed in.
 - `room.lock(true)` and `room.lock(false)` control new arrivals. `room.close()` leaves. If the host leaves the room closes. There is no host migration.
 - Brief disconnects reconnect automatically in the same page. A seat is held for 45 seconds. `room.reconnect()` retries manually. A reload loses the in-memory reconnect secret. Rooms last up to two hours.
 - Use `relayOnly:true` for relay testing or if players should not share direct ICE addresses. Normal play permits direct WebRTC and relay fallback. `await room.transport(id)` reports the selected local candidate type.
@@ -89,7 +90,9 @@ Send JSON over WSS. The first frame is `create` (with `maxPlayers:6` for six sea
 
 ### Room links and QR codes
 Bundle both JS files from the same release. Hosting shows **Invite** in the Play bar.
-Exit fullscreen to reach it. The QR is generated locally. The link contains only
+From inside the game, even in fullscreen, the host can call `await room.share()`: the Play Shell
+leaves fullscreen and opens the same panel. `await room.inviteLink()` returns the link itself,
+built by the shell, to copy or show in your own lobby. Neither lets the game choose the link. The QR is generated locally. The link contains only
 the game path and a seven-character room code in the fragment. Anyone with it
 can request entry while the room is open. Normal access, build, lock and capacity
 checks still apply. The game must explicitly handle incoming invites:

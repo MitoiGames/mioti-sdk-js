@@ -38,6 +38,11 @@ you which mode is running.
 **Multiplayer.** `multiplayer.js` adds rooms over WebRTC for signed-in players, with a reliable
 channel and a fast one, and JSON or binary messages. See [MULTIPLAYER.md](MULTIPLAYER.md).
 
+**Input.** `ready()` includes `input`, the shell's hint about the device (`touch`, `pointer`,
+`gamepads`), so the first screen can show the right prompts. Call `setInputMode('kbm' | 'gamepad' |
+'touch')` when the player switches: the shell fades its own fullscreen controls for gamepad and
+touch players. At most four calls a second.
+
 **Engines.** `mioti-sdk-engine.iife.js` holds the SDK and rooms in one classic script, with a
 string-only interface (`Mioti.callJson`, `Mioti.rooms`) for engine wrappers such as the Godot
 addon.
