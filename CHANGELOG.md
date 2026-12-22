@@ -11,7 +11,8 @@ changelog in [`schema/v1/CHANGELOG.md`](schema/v1/CHANGELOG.md).
   default.
 - Rooms: binary messages. `send` and `broadcast` take an `ArrayBuffer` or a typed array, which
   arrives as an `ArrayBuffer`. The 16 KiB limit applies to both kinds.
-- Rooms: signaling over `ws://` is allowed on loopback only, for local test servers.
+- Rooms: signaling over `ws://` is allowed on loopback only, for local test servers. Protocol schema
+  revision 1.1.0 says so.
 - `mioti-sdk-engine.iife.js`: the SDK and rooms as one classic script for engine wrappers, with a
   string-only rooms interface (`Mioti.rooms`) that moves a whole frame's messages in one call each
   way.
