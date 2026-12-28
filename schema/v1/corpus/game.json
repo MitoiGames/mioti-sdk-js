@@ -1156,5 +1156,156 @@
   "value": null,
   "expect": "invalid",
   "raw": "{mioti: 1,"
+ },
+ {
+  "name": "capabilities only, six players",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "capabilities": {
+    "online_multiplayer": {
+     "protocol": 1,
+     "max_players": 6
+    }
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "capabilities only, four players",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "capabilities": {
+    "online_multiplayer": {
+     "protocol": 1,
+     "max_players": 4
+    }
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "capabilities and stats",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "capabilities": {
+    "online_multiplayer": {
+     "protocol": 1,
+     "max_players": 6
+    }
+   },
+   "stats": {
+    "kills": {
+     "aggregate": "sum"
+    }
+   }
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "stats with empty capabilities",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "stats": {
+    "kills": {
+     "aggregate": "sum"
+    }
+   },
+   "capabilities": {}
+  },
+  "expect": "valid"
+ },
+ {
+  "name": "empty capabilities without stats",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "capabilities": {}
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "capabilities not an object",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "stats": {
+    "kills": {
+     "aggregate": "sum"
+    }
+   },
+   "capabilities": []
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "unknown capability",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "capabilities": {
+    "voice_chat": {}
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "online multiplayer protocol 2",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "capabilities": {
+    "online_multiplayer": {
+     "protocol": 2,
+     "max_players": 6
+    }
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "online multiplayer 8 players",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "capabilities": {
+    "online_multiplayer": {
+     "protocol": 1,
+     "max_players": 8
+    }
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "online multiplayer without max_players",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "capabilities": {
+    "online_multiplayer": {
+     "protocol": 1
+    }
+   }
+  },
+  "expect": "invalid"
+ },
+ {
+  "name": "online multiplayer with another field",
+  "ref": "urn:mioti:protocol:v1:game",
+  "value": {
+   "mioti": 1,
+   "capabilities": {
+    "online_multiplayer": {
+     "protocol": 1,
+     "max_players": 6,
+     "region": "eu"
+    }
+   }
+  },
+  "expect": "invalid"
  }
 ]

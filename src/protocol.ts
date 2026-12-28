@@ -85,9 +85,16 @@ export interface RoomResult {
 }
 
 /** `mioti.json`, the game file at the root of a build. */
+/** Platform capabilities a build requests in `mioti.json`. Only the upload scanner grants them. */
+export interface GameCapabilities {
+  online_multiplayer?: { protocol: 1; max_players: 4 | 6 };
+}
+
 export interface GameDeclaration {
   mioti: 1;
-  stats: Record<string, { aggregate: StatAggregate; maximum?: number }>;
+  capabilities?: GameCapabilities;
+  /** Required unless at least one capability is requested. */
+  stats?: Record<string, { aggregate: StatAggregate; maximum?: number }>;
   boards?: { id: string; stat: string; title: string; format?: 'number' | 'duration' }[];
 }
 
