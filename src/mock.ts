@@ -35,7 +35,25 @@ export interface MockOptions {
 export function declarationProblem(value: unknown): string | null {
   if (!isRecord(value)) return 'mioti.json must be an object';
   if (value['mioti'] !== 1) return '"mioti" must be 1';
+  const capabilities = value['capabilities'];
+  if (capabilities !== undefined) {
+    if (!isRecord(capabilities)) return '"capabilities" must be an object';
+    const unknown = Object.keys(capabilities).find((k) => k !== 'online_multiplayer');
+    if (unknown !== undefined) return `"${unknown}" isn't a capability MIOTI can grant`;
+    const online = capabilities['online_multiplayer'];
+    if (online !== undefined) {
+      if (!isRecord(online)) return '"online_multiplayer" must be an object';
+      const extra = Object.keys(online).find((k) => k !== 'protocol' && k !== 'max_players');
+      if (extra !== undefined) return `"online_multiplayer" has an unknown field "${extra}"`;
+      if (online['protocol'] !== 1) return '"online_multiplayer" protocol must be 1';
+      if (online['max_players'] !== 4 && online['max_players'] !== 6) return '"online_multiplayer" max_players must be 4 or 6';
+    }
+  }
   const stats = value['stats'];
+  if (stats === undefined && isRecord(capabilities) && Object.keys(capabilities).length > 0) {
+    return value['boards'] === undefined || (Array.isArray(value['boards']) && value['boards'].length === 0)
+      ? null : 'boards need "stats"';
+  }
   if (!isRecord(stats)) return '"stats" must be an object';
   const ids = Object.keys(stats);
   if (ids.length < 1 || ids.length > 16) return '"stats" must have 1 to 16 entries';
@@ -178,7 +196,7 @@ export function mockHandler(storage: Storage, options: MockOptions = {}) {
 
   // Aggregates the mock picked for stats mioti.json doesn't declare, and the stats it warned about.
   const discovered = new Map<string, StatAggregate>();
-  const aggregateOf = (game: GameDeclaration | null, id: string) => game?.stats[id]?.aggregate ?? discovered.get(id);
+  const aggregateOf = (game: GameDeclaration | null, id: string) => game?.stats?.[id]?.aggregate ?? discovered.get(id);
 
   const statsResult = (stored: StoredStats): StatsResult => ({
     stats: Object.fromEntries(
@@ -193,7 +211,7 @@ export function mockHandler(storage: Storage, options: MockOptions = {}) {
     // Check the whole report before changing anything, as the platform does.
     const plan: [string, StatAggregate, number | boolean][] = [];
     for (const [id, v] of Object.entries(report)) {
-      const declaredStat = game?.stats[id];
+      const declaredStat = game?.stats?.[id];
       let aggregate = aggregateOf(game, id);
       if (aggregate === undefined) {
         aggregate = typeof v === 'boolean' ? 'streak' : 'sum';
@@ -229,7 +247,7 @@ export function mockHandler(storage: Storage, options: MockOptions = {}) {
     write('stats', stored);
     for (const board of game?.boards ?? []) {
       if (!(board.stat in report)) continue;
-      const lower = game!.stats[board.stat]!.aggregate === 'min';
+      const lower = game!.stats![board.stat]!.aggregate === 'min';
       const value = values[board.stat]!;
       const entries = read<LeaderboardEntry[]>(`board:${board.id}`) ?? [];
       const mine = entries.find((e) => e.displayName === ME);

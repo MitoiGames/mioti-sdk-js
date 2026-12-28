@@ -35,6 +35,29 @@ to 4. Board names and stat IDs match `^[a-z0-9-]{1,32}$`.
 stats and leaderboards in `localStorage`, so you can build without the platform. `getMioti().mode`
 tells you which mode is running.
 
+## Build capabilities
+
+Request the platform features your build uses in `mioti.json`, next to `index.html`:
+
+```json
+{
+  "mioti": 1,
+  "capabilities": {
+    "online_multiplayer": { "protocol": 1, "max_players": 6 }
+  }
+}
+```
+
+- `online_multiplayer`: MIOTI rooms. `protocol` is `1`; `max_players` is `4` or `6` and caps every
+  room the build creates.
+- Requests aren't permissions. MIOTI's upload scanner validates them and grants them to that exact
+  build. A build with an invalid or unknown request is rejected. Changing a request needs a new build,
+  and listing tags never grant a capability.
+- Without the grant, `createRoom`, `joinRoom` and `quickJoin` fail, and the Play Shell offers no
+  cheating report. `mioti check` validates the request before upload.
+- A file with capabilities doesn't need `stats`. Add `stats` and `boards` as below when the game reports
+  them.
+
 ## Stats and leaderboards
 
 Your game says what happened in a match. MIOTI adds it up and keeps the boards. Declare the stats and
@@ -77,7 +100,7 @@ boards in `mioti.json`, next to `index.html` at the root of your build:
   its data.
 - At most 16 KiB. `mioti check` checks the file, and `mioti pack` puts it in the ZIP. A build whose
   `mioti.json` is refused still publishes, with stats off: every stats call fails with `invalid` and
-  the reason. The exact format is [`schema/v1/game.schema.json`](schema/v1/game.schema.json).
+  the reason. A file with only capabilities has no stats. The exact format is [`schema/v1/game.schema.json`](schema/v1/game.schema.json).
 
 ```js
 const { stats } = await Mioti.reportStats({ kills: 7, 'rounds-won': 2, 'match-won': true });

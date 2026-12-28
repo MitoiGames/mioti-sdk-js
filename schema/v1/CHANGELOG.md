@@ -3,6 +3,14 @@
 Revisions within protocol 1 only add: new message types, new optional fields, new error codes. Anything
 that would reject a message protocol 1 accepts needs protocol 2.
 
+## 1.5.0
+
+Build capabilities in the game file. `mioti.json` may carry `capabilities`, which the upload scanner
+validates and grants to that exact build. The first capability is `online_multiplayer`, with
+`protocol` 1 and `max_players` 4 or 6. `stats` is no longer required when at least one capability is
+requested. Every file 1.4.0 accepted is still accepted, except that `capabilities`, which earlier
+revisions ignored as an unknown top-level field, now has a defined shape.
+
 ## 1.4.0
 
 Named matchmaking queues: queued room creation carries `queue`, public `true` and a 2- or 4-seat

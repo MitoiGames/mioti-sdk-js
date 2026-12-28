@@ -3,6 +3,17 @@
 This project follows [semantic versioning](https://semver.org). The protocol schema has its own
 changelog in [`schema/v1/CHANGELOG.md`](schema/v1/CHANGELOG.md).
 
+## 0.6.0
+
+- `mioti.json` can request platform capabilities. `capabilities.online_multiplayer` takes
+  `{ "protocol": 1, "max_players": 4 | 6 }`. Requests aren't permissions: MIOTI's upload scanner
+  validates them and grants them to that exact build. Without the grant the platform refuses
+  multiplayer and room tickets, and the Play Shell offers no cheating report.
+- A `mioti.json` with only capabilities no longer needs `stats`.
+- `GameCapabilities` is exported, and `GameDeclaration.stats` is optional. Mock mode checks
+  capability requests with the same rules.
+- Protocol schema revision 1.5.0.
+
 ## 0.5.0
 
 - Named matchmaking queues for public rooms. `createRoom({publicRoom:true, queue, capacity})` opens a
