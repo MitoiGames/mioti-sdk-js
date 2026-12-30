@@ -197,11 +197,11 @@ interface Pending {
 
 // Optional room controls. Only the pinned parent can request a snapshot or removal.
 // A game with multiple rooms must select a room itself instead of guessing.
-type RoomControl = (action: string, id: string) => Promise<unknown>;
-const controls = new Set<RoomControl>();
+type RoomControl = (data: Record<string, unknown>, reply: (snapshot: unknown) => void) => void;
+let control: RoomControl | undefined;
 export function registerRoomControls(handler: RoomControl) {
-  controls.add(handler);
-  return () => controls.delete(handler);
+  control = handler;
+  return () => { if (control === handler) control = undefined; };
 }
 
 /** The SDK over `postMessage` to `win.parent`. */
@@ -229,15 +229,8 @@ export function createBridge(win: Window = window): MiotiSdk {
       return;
     }
     if (shellOrigin === null || event.origin !== shellOrigin) return;
-    if (data['type'] === 'room-controls' && controls.size === 1) {
-      const action = data['action'], seat = data['seat'], request = data['request'];
-      if ((action !== 'inspect' && action !== 'kick') || typeof request !== 'number' ||
-        typeof seat !== 'string' || seat.length > 12) return;
-      for (const handler of controls) {
-        void handler(action, seat).then(snapshot => {
-          if (controls.has(handler)) post({ mioti: PROTOCOL, type: 'room-summary', request, snapshot }, []);
-        }).catch(() => {});
-      }
+    if (data['type'] === 'room-controls') {
+      control?.(data, snapshot => post({ mioti: PROTOCOL, type: 'room-summary', request: data['request'], snapshot }, []));
       return;
     }
     const id = data['id'];

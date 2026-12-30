@@ -411,12 +411,21 @@ export async function openRoom(options = {}) {
     }, Math.min(5000, 500 * 2**retry));
   }
   await connect();
-  if (!closed) detach = sdk.registerRoomControls?.(async (action, id) => {
-    if (action === 'kick') return {sent:room.kick(id)};
-    const seats = await Promise.all(roster.filter(s => s.id !== playerId).map(async s =>
-      ({...s, link:await room.connection(s.id).catch(() => null)})));
-    return {seats, host:controls && room.isHost, reconnecting:retry > 0};
-  });
+  if (!closed && sdk.registerRoomControls) {
+    const handler = async ({action, seat, request}, reply) => {
+      if (active.size !== 1 || !Number.isSafeInteger(request)) return;
+      if (action === 'kick' && typeof seat === 'string' && seat.length <= 12) return reply({sent:room.kick(seat)});
+      if (action !== 'inspect') return;
+      const seats = await Promise.all(roster.filter(s => s.id !== playerId).map(async s =>
+        ({...s, link:await room.connection(s.id).catch(() => null)})));
+      if (!closed && active.size === 1) reply({seats, host:controls && room.isHost, reconnecting:retry > 0});
+    };
+    active.add(handler);
+    if (active.size === 1) unregister = sdk.registerRoomControls((data, reply) => {
+      for (const fn of active) void fn(data, reply).catch(() => {});
+    });
+    detach = () => { if (active.delete(handler) && !active.size) unregister?.(); };
+  }
   return room;
 }
 
@@ -424,3 +433,6 @@ export const createRoom = options => openRoom({...options, code:undefined, disco
 export const joinRoom = (code, options) => openRoom({...options, code, discover:false});
 export const quickJoin = options => openRoom({...options, code:undefined, discover:true});
 export const findRoom = quickJoin;
+
+const active = new Set();
+let unregister;
