@@ -108,6 +108,10 @@ export function lock(handle, locked) {
   if (room?.isHost) room.lock(Boolean(locked));
 }
 
+export function kick(handle, seat) {
+  return rooms.get(handle)?.room.kick(seat) ?? false;
+}
+
 export function reconnect(handle) {
   rooms.get(handle)?.room.reconnect();
 }

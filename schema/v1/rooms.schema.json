@@ -11,7 +11,9 @@
     "signal",
     "lock",
     "leave",
-    "ping"
+    "ping",
+    "kick",
+    "relay"
    ]
   },
   "serverType": {
@@ -25,7 +27,8 @@
     "closed",
     "roster",
     "full",
-    "error"
+    "error",
+    "relay"
    ]
   },
   "clientMessage": {
@@ -111,6 +114,30 @@
      },
      "then": {
       "$ref": "#/$defs/ping"
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "kick"
+       }
+      }
+     },
+     "then": {
+      "$ref": "#/$defs/clientKick"
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "relay"
+       }
+      }
+     },
+     "then": {
+      "$ref": "#/$defs/clientRelay"
      }
     }
    ]
@@ -713,6 +740,18 @@
      "then": {
       "$ref": "#/$defs/roomError"
      }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "relay"
+       }
+      }
+     },
+     "then": {
+      "$ref": "#/$defs/serverRelay"
+     }
     }
    ]
   },
@@ -748,6 +787,10 @@
     },
     "locked": {
      "type": "boolean"
+    },
+    "controls": {
+     "type": "boolean",
+     "description": "Supports on-demand relay and host removal."
     }
    }
   },
@@ -873,6 +916,86 @@
      "const": "full"
     }
    }
+  },
+  "clientKick": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "const": "kick"
+    },
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{12}$"
+    }
+   },
+   "required": [
+    "type",
+    "id"
+   ],
+   "additionalProperties": false
+  },
+  "clientRelay": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "const": "relay"
+    }
+   },
+   "required": [
+    "type"
+   ],
+   "additionalProperties": false
+  },
+  "serverRelay": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "const": "relay"
+    },
+    "ttl": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "iceServers": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "description": "An RTCIceServer. Relay credentials are short-lived: never log or store them.",
+      "type": "object",
+      "required": [
+       "urls"
+      ],
+      "properties": {
+       "urls": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "array",
+          "items": {
+           "type": "string"
+          },
+          "minItems": 1
+         }
+        ]
+       },
+       "username": {
+        "type": "string"
+       },
+       "credential": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   },
+   "required": [
+    "type",
+    "ttl",
+    "iceServers"
+   ],
+   "additionalProperties": false
   }
  }
 }

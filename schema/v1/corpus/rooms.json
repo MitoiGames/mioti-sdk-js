@@ -1087,5 +1087,59 @@
    "type": "full"
   },
   "expect": "valid"
+ },
+ {
+  "name": "remove seat",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "kick",
+   "id": "g00000000001"
+  },
+  "expect": "valid",
+  "role": "host"
+ },
+ {
+  "name": "missing target",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "kick"
+  },
+  "expect": "invalid",
+  "role": "host"
+ },
+ {
+  "name": "request relay",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "relay"
+  },
+  "expect": "valid",
+  "role": "host"
+ },
+ {
+  "name": "cannot name account",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/clientMessage",
+  "value": {
+   "type": "relay",
+   "account": "other"
+  },
+  "expect": "invalid",
+  "role": "host"
+ },
+ {
+  "name": "temporary relay",
+  "ref": "urn:mioti:protocol:v1:rooms#/$defs/serverMessage",
+  "value": {
+   "type": "relay",
+   "ttl": 300,
+   "iceServers": [
+    {
+     "urls": [
+      "turn:example.test"
+     ]
+    }
+   ]
+  },
+  "expect": "valid"
  }
 ]

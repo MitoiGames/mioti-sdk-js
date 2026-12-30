@@ -69,6 +69,7 @@ export async function openRoom(options = {}) {
     peer.pc.close();
     if (peer.open) onPeer(id, false);
   }
+  let controls = false, detach, resumeBy = 0;
   const room = {
     get code() { return roomCode; },
     get id() { return playerId; },
@@ -114,13 +115,38 @@ export async function openRoom(options = {}) {
       if (!room.isHost) throw new Error('Only the host can lock a room.');
       sendSignal({type:'lock', locked:Boolean(value)});
     },
+    kick(id) {
+      if (!controls || !room.isHost || closed || socket?.readyState !== WebSocket.OPEN ||
+          id === 'host' || !roster.some(s => s.id === id)) return false;
+      sendSignal({type:'kick', id});
+      drop(id);
+      return true;
+    },
+    async connection(id) {
+      const peer = peers.get(id);
+      if (!peer?.open) return null;
+      const stats = await peer.pc.getStats();
+      if (peers.get(id) !== peer) return null;
+      for (const stat of stats.values()) {
+        if (stat.type !== 'transport' || !stat.selectedCandidatePairId) continue;
+        const pair = stats.get(stat.selectedCandidatePairId);
+        if (!pair) continue;
+        const local = stats.get(pair.localCandidateId)?.candidateType;
+        const remote = stats.get(pair.remoteCandidateId)?.candidateType;
+        return {
+          path: local === 'relay' || remote === 'relay' ? 'relay' : local && remote ? 'direct' : 'unknown',
+          ms: Number.isFinite(pair.currentRoundTripTime) ? Math.round(pair.currentRoundTripTime * 1000) : null
+        };
+      }
+      return null;
+    },
     async transport(id) {
       const stats = await peers.get(id)?.pc.getStats();
       if (!stats) return null;
       for (const s of stats.values()) {
         if (s.type === 'transport' && s.selectedCandidatePairId) {
           const pair = stats.get(s.selectedCandidatePairId);
-          return stats.get(pair.localCandidateId)?.candidateType ?? null;
+          return pair ? stats.get(pair.localCandidateId)?.candidateType ?? null : null;
         }
       }
       return null;
@@ -129,6 +155,7 @@ export async function openRoom(options = {}) {
     close() {
       if (closed) return;
       closed = true;
+      detach?.();
       if (room.isHost) displayInvite(null);
       stopHeartbeat();
       clearTimeout(reconnectTimer);
@@ -233,7 +260,7 @@ export async function openRoom(options = {}) {
         if (pc.iceGatheringState === 'complete') { clearTimeout(timer); resolve(); }
       };
     });
-    if (owner !== socket || peers.get(id) !== p) return;
+    if (closed || owner !== socket || peers.get(id) !== p) return;
     const {type, sdp} = pc.localDescription;
     sendSignal({type:'signal', to:id, data:{type, sdp, ...(direct ? {direct:true} : {})}});
   }
@@ -241,16 +268,34 @@ export async function openRoom(options = {}) {
   async function connect() {
     const {signalingUrl, ticket, iceServers} = await multiplayerConfig();
     const stun = iceServers.filter(s => typeof s.urls === 'string' && s.urls.startsWith('stun:'));
-    let servers = iceServers, issued = Date.now(), refreshing;
+    let servers = iceServers, until = Date.now() + 180000, refreshing, pending;
+    function finishRelay(ice, ttl) {
+      if (!pending) return;
+      clearTimeout(pending.timer);
+      const request = pending;
+      pending = undefined;
+      if (!Array.isArray(ice) || !Number.isInteger(ttl) || ttl < 1) {
+        request.reject(new Error('Relay unavailable'));
+        return;
+      }
+      servers = ice;
+      until = request.start + Math.max(0, Math.min(ttl, 300) - 30) * 1000;
+      request.resolve(servers);
+    }
     async function withRelay() {
-      // Guests may join long after the host received temporary credentials.
-      // Refresh only when needed, sharing one request across simultaneous arrivals.
-      if (Date.now() - issued < 180000) return servers;
-      refreshing ??= multiplayerConfig().then(result => {
-        servers = result.iceServers;
-        issued = Date.now();
-        return servers;
-      }).finally(() => { refreshing = undefined; });
+      if (Date.now() < until) return servers;
+      if (!refreshing) {
+        // One request for simultaneous arrivals. Old servers use refresh tickets.
+        const request = controls ? new Promise((resolve, reject) => {
+          pending = {resolve, reject, start:Date.now(), timer:setTimeout(() => finishRelay(), 6500)};
+          sendSignal({type:'relay'});
+        }) : multiplayerConfig().then(result => {
+          servers = result.iceServers;
+          until = Date.now() + 180000;
+          return servers;
+        });
+        refreshing = request.finally(() => { refreshing = undefined; });
+      }
       return refreshing;
     }
     if (closed) return;
@@ -258,10 +303,12 @@ export async function openRoom(options = {}) {
     return new Promise((resolve, reject) => {
       const ws = socket = new WebSocket(signalingUrl);
       let admitted = false;
+      const arrivals = new Map();
       async function offer(id, direct, fallbackFor) {
+        const arrival = arrivals.get(id);
         const previous = peers.get(id);
         const config = direct ? stun : await withRelay();
-        if (closed || ws !== socket || ws.readyState !== WebSocket.OPEN || peers.get(id) !== previous) return;
+        if (closed || ws !== socket || ws.readyState !== WebSocket.OPEN || arrivals.get(id) !== arrival || peers.get(id) !== previous) return;
         if (fallbackFor && (fallbackFor.open || fallbackFor !== previous)) return;
         const p = peer(id, config, direct);
         if (direct) {
@@ -273,7 +320,7 @@ export async function openRoom(options = {}) {
         }
         await describe(id, p);
       }
-      const timer = setTimeout(() => ws.close(), 12000);
+      const timer = setTimeout(() => ws.close(), resume ? 6500 : 12000);
       ws.onopen = () => sendSignal({
         type:creating ? 'create' : 'join', ticket, code:roomCode, resume, discover, public:publicRoom,
         ...(queue !== undefined ? {queue} : {}),
@@ -282,10 +329,12 @@ export async function openRoom(options = {}) {
         directFirst:!relayOnly && stun.length > 0
       });
       ws.onmessage = async e => {
-        if (closed || ws !== socket) return;
+        if (closed || ws !== socket || ws.readyState !== WebSocket.OPEN) return;
         try {
           const m = JSON.parse(e.data);
-          if (m.type === 'error') {
+          if (m.type === 'relay' && admitted && controls) {
+            finishRelay(m.iceServers, m.ttl);
+          } else if (m.type === 'error') {
             if (!admitted) { reject(new Error(m.error)); ws.close(); }
             else {
               onStatus(m.error);
@@ -294,6 +343,9 @@ export async function openRoom(options = {}) {
           } else if (m.type === 'room') {
             clearTimeout(timer);
             admitted = true;
+            controls = m.controls === true;
+            if (controls) until = 0;
+            resumeBy = 0;
             roomCode = m.code;
             playerId = m.id;
             locked = m.locked;
@@ -310,6 +362,7 @@ export async function openRoom(options = {}) {
             clearTimeout(pongDeadline);
             pongDeadline = undefined;
           } else if (m.type === 'guest' && room.isHost) {
+            arrivals.set(m.id, {});
             await offer(m.id, !relayOnly && m.directFirst === true && stun.length > 0);
           } else if (m.type === 'signal') {
             if (room.isHost && m.data.type === 'answer') {
@@ -326,13 +379,14 @@ export async function openRoom(options = {}) {
           } else if (m.type === 'roster') {
             const next = readRoster(m.seats);
             if (next) { roster = next; onRoster(room.roster); }
-          } else if (m.type === 'left') drop(m.id);
+          } else if (m.type === 'left') { arrivals.delete(m.id); drop(m.id); }
           else if (m.type === 'closed') room.close();
           else if (m.type === 'full') { locked = true; onStatus('full'); }
           else if (m.type === 'lock') { locked = m.locked; onStatus(locked ? 'locked' : 'unlocked'); }
         } catch { onStatus('negotiation_failed'); }
       };
       ws.onclose = () => {
+        finishRelay();
         clearTimeout(timer);
         if (ws !== socket) return;
         stopHeartbeat();
@@ -343,16 +397,26 @@ export async function openRoom(options = {}) {
   }
   function retryConnection(error) {
     if (closed) return;
-    if (['expired','not_found','resume_denied','limited'].includes(error?.message)) {
+    if (!resumeBy) resumeBy = Date.now() + 43000;
+    if (['expired','not_found','resume_denied','limited','forbidden','locked','rate_limited'].includes(error?.code ?? error?.message)) {
       onStatus(error.message);
       room.close();
       return;
     }
-    if (++retry > 5) { room.close(); return; }
+    if (++retry > 5 || Date.now() >= resumeBy) { room.close(); return; }
     onStatus('reconnecting');
-    reconnectTimer = setTimeout(() => connect().catch(retryConnection), Math.min(5000, 500 * 2**retry));
+    reconnectTimer = setTimeout(() => {
+      if (Date.now() >= resumeBy) return room.close();
+      connect().catch(retryConnection);
+    }, Math.min(5000, 500 * 2**retry));
   }
   await connect();
+  if (!closed) detach = sdk.registerRoomControls?.(async (action, id) => {
+    if (action === 'kick') return {sent:room.kick(id)};
+    const seats = await Promise.all(roster.filter(s => s.id !== playerId).map(async s =>
+      ({...s, link:await room.connection(s.id).catch(() => null)})));
+    return {seats, host:controls && room.isHost, reconnecting:retry > 0};
+  });
   return room;
 }
 

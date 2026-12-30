@@ -1,6 +1,6 @@
 # MIOTI multiplayer rooms
 
-**One host + up to three guests.** The host simulates the game. MIOTI finds rooms, negotiates WebRTC and supplies temporary TURN relay access. Players use their browsers and must be signed in to MIOTI. No backend, account details, API key or manifest goes into your game.
+**One host + up to three guests.** The host simulates the game. MIOTI finds rooms, negotiates WebRTC and supplies temporary TURN relay access. Players use their browsers and must be signed in to MIOTI. Declare online_multiplayer in mioti.json and confirm the grant in Studio. Never bundle account details or an API key.
 
 **Signed-in players only.** For a guest, `multiplayerConfig()`, and with it `createRoom`, `joinRoom` and `quickJoin`, fails with `unauthenticated`, and the player shows its sign-in prompt. Offer local play meanwhile. `invitedRoom()` still works for guests, so keep an incoming code and join once the player has signed in.
 
@@ -87,7 +87,7 @@ Existing game builds retain their bundled JavaScript. To adopt these changes, re
 
 The module calls `multiplayerConfig()` in `mioti-sdk.js`. Protocol v1 sends `{mioti:1,id,type:"multiplayer.config",payload:{version:1}}` through the existing parent bridge. The result contains only `signalingUrl`, `ticket` and `iceServers`. Do not log or persist tickets, reconnect secrets or ICE credentials. The ticket expires in 60 seconds and is consumed on first use.
 
-Send JSON over WSS. The first frame is `create` (with `maxPlayers:6` for six seats) or `join`, with the ticket; then `signal`, `lock`, `leave` and `ping`. The server answers `room`, `guest`, `signal`, `lock`, `pong`, `left`, `closed` or `error`. Reconnect with a fresh ticket, the same code and the last resume value. The SDK handles all of this for you. Every message, field, limit and error code is in the [protocol schema](schema/README.md): [`rooms.schema.json`](schema/v1/rooms.schema.json) for the socket and [`bridge.schema.json`](schema/v1/bridge.schema.json) for `multiplayer.config`.
+Send JSON over WSS. The first frame is `create` (with `maxPlayers:6` for six seats) or `join`, with the ticket; then, on supported servers, `kick` and `relay` alongside `signal`, `lock`, `leave` and `ping`. The server answers `room`, `relay`, `guest`, `signal`, `lock`, `pong`, `left`, `closed` or `error`. Reconnect with a fresh ticket, the same code and the last resume value. The SDK handles all of this for you. Every message, field, limit and error code is in the [protocol schema](schema/README.md): [`rooms.schema.json`](schema/v1/rooms.schema.json) for the socket and [`bridge.schema.json`](schema/v1/bridge.schema.json) for `multiplayer.config`.
 
 ### Room links and QR codes
 Bundle both JS files from the same release. Hosting shows **Invite** in the Play bar.
@@ -106,3 +106,16 @@ joinButton.onclick = () => joinRoom(roomInput.value, options);
 ```
 
 No connection is opened by reading a link. Continue to support manual codes.
+
+## Room controls and connection details
+
+Use `room.kick(seat.id)` on the host. A true result means the request was sent.
+Watch the roster for confirmation. Removal blocks that account in this room for five minutes.
+Use `await room.connection(id)` for an on-demand {path, ms} sample or null. The path
+is direct, relay or unknown. The RTT may be unavailable. Never use these hints to score a game.
+The Player menu can request these details for a single room. No network addresses are shared.
+
+Update the browser bundle and multiplayer module together. The new service issues STUN-only
+tickets and releases temporary TURN details only to connected seats with a live counterpart.
+The module checks for room controls before using this path. Old modules need updating on
+networks requiring a relay. Engine wrappers require a separately released, pinned SDK bundle.
