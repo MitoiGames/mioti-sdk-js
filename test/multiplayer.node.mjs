@@ -70,7 +70,7 @@ async function harness(t, options={}) {
   const ws = sockets[0];
   ws.onopen();
   assert.equal(ws.sent[0].ticket,'1');
-  await ws.receive({type:'room',code:'ABCDEFG',id:options.guest?'guest':'host',resume:'secret',locked:false});
+  await ws.receive({type:'room',code:'ABCDEFG',id:options.guest?'guest':'host',resume:'secret',locked:false,controls:options.controls});
   const room = await opening;
   if (glue) {
     const {value} = JSON.parse(room);
@@ -383,4 +383,34 @@ test('engine glue: the roster arrives as an event and with every poll', async t 
   assert.deepEqual(events.at(-1),{t:'roster',seats:[{id:'host',name:'Ana'}]});
   assert.deepEqual(roster,[{id:'host',name:'Ana'}]);
   assert.deepEqual(JSON.parse(glue.poll(handle)).roster,[{id:'host',name:'Ana'}]);
+});
+
+test('admitted peers share one relay grant, refresh ahead of expiry and drop removed peers', async t=>{
+  const {ws,room,connections,channels}=await harness(t,{controls:true});
+  const ids=['a','b'];
+  await ws.receive({type:'roster',seats:ids.map(id=>({id,name:id}))});
+  const offers=ids.map(id=>ws.receive({type:'guest',id}));
+  assert.equal(ws.sent.filter(m=>m.type==='relay').length,1);
+  assert.equal(connections.length,0);
+  const grant={type:'relay',iceServers:[{urls:'turn:test'}],ttl:60};
+  await ws.receive(grant);
+  await Promise.all(offers);
+  channels[0].onopen();
+  assert.equal(room.kick('host'),false);
+  assert.equal(room.kick('a'),true);
+  assert.deepEqual(ws.sent.at(-1),{type:'kick',id:'a'});
+  assert.deepEqual(room.peers,[]);
+  t.mock.timers.tick(31000);
+  const later=ws.receive({type:'guest',id:'c'});
+  assert.equal(ws.sent.filter(m=>m.type==='relay').length,2);
+  await ws.receive({type:'left',id:'c'});
+  await ws.receive(grant);
+  await later;
+  assert.equal(connections.length,2);
+});
+test('guests cannot kick and direct connections request no relay',async t=>{
+  const {room,ws}=await harness(t,{controls:true,guest:true});
+  assert.equal(room.kick('a'),false);
+  await ws.receive({type:'signal',from:'host',data:{type:'offer',direct:true,sdp:'x'}});
+  assert.equal(ws.sent.some(m=>['relay','kick'].includes(m.type)),false);
 });

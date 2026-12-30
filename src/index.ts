@@ -195,6 +195,15 @@ interface Pending {
   timer: ReturnType<typeof setTimeout>;
 }
 
+// Optional room controls. Only the pinned parent can request a snapshot or removal.
+// A game with multiple rooms must select a room itself instead of guessing.
+type RoomControl = (data: Record<string, unknown>, reply: (snapshot: unknown) => void) => void;
+let control: RoomControl | undefined;
+export function registerRoomControls(handler: RoomControl) {
+  control = handler;
+  return () => { if (control === handler) control = undefined; };
+}
+
 /** The SDK over `postMessage` to `win.parent`. */
 export function createBridge(win: Window = window): MiotiSdk {
   let shellOrigin: string | null = null;
@@ -220,6 +229,10 @@ export function createBridge(win: Window = window): MiotiSdk {
       return;
     }
     if (shellOrigin === null || event.origin !== shellOrigin) return;
+    if (data['type'] === 'room-controls') {
+      control?.(data, snapshot => post({ mioti: PROTOCOL, type: 'room-summary', request: data['request'], snapshot }, []));
+      return;
+    }
     const id = data['id'];
     if (typeof id !== 'string') return;
     const waiting = pending.get(id);

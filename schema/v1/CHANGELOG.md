@@ -3,6 +3,11 @@
 Revisions within protocol 1 only add: new message types, new optional fields, new error codes. Anything
 that would reject a message protocol 1 accepts needs protocol 2.
 
+## 1.6.0
+
+A room with `controls: true` accepts `kick` and `relay`. A relay reply contains an
+ICE list and its minimum remaining lifetime in seconds. Existing direct paths stay available.
+
 ## 1.5.0
 
 Build capabilities in the game file. `mioti.json` may carry `capabilities`, which the upload scanner
